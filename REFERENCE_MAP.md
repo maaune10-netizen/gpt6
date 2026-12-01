@@ -30,6 +30,8 @@ No cookies, session tokens, credentials or conversations were read or stored. No
 | File | What it shows | Viewport |
 | --- | --- | --- |
 | `app-welcome.png` | Empty chat, sidebar, suggestions, composer | 1280×800 |
+| `app-chat.png` | Streamed answer with a table | 1280×800 |
+| `app-shared-view.png` | Read-only shared conversation | 1280×800 |
 | `app-tool-call.png` | Tool selected, tool result, assistant answer | 1280×800 |
 | `app-project.png` | Project view with instructions/files/chats | 1280×800 |
 | `app-images.png` | Image prompt, style chips, generated image card | 1280×800 |

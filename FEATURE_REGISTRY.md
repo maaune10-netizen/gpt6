@@ -27,7 +27,7 @@ Status meanings: **PASS** = implemented, exercised by automated tests in this re
 | F-8.15 | Voice experience | PARTIAL | Engine state machine, orb UI, dictation via browser STT, TTS read-aloud, realtime provider interface, explicit not-configured toasts. Realtime voice requires a provider |
 | F-8.16 | Search system | PASS | Local ranking provider (title > content, snippets, archived filter), ⌘K dialog, keyboard navigation, provider interface |
 | F-8.17 | Files & attachments | PARTIAL | Upload with progress, size validation, previews, remove, storage provider, project files. No upload cancel/resume UI |
-| F-8.18 | Conversation management | PARTIAL | Rename, delete (confirm), archive/restore, pin, share/revoke (local provider), move to project; no drag reorder |
+| F-8.18 | Conversation management | PARTIAL | Rename, delete (confirm), archive/restore, pin, share/revoke (local provider), read-only `/share/:token` view, move to project; no drag reorder |
 | F-8.19 | Account & settings | PASS | General, appearance, personalization, data controls, voice, notifications, account, shortcuts, about; controls mutate engines and persist |
 | F-8.19a | Settings affect behaviour | PASS | Theme, language/direction, font size, reduced motion, contrast, custom instructions, notification flags, voice flag, data controls |
 | F-8.20 | Extended features | DEFERRED | Command palette via search; no custom GPTs, agents, tasks, automations, temporary-chat toggle, onboarding tour, upgrade flows |

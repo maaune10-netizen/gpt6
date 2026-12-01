@@ -10,6 +10,7 @@ Initial unreleased build.
 - Design tokens (light/dark, typography, spacing, radius, shadows, motion, z-index) and Tailwind preset.
 - 30+ accessible primitives built on Radix UI with subpath exports.
 - Headless engines: chat (streaming, abort, regenerate, branches, tools, persistence), projects, images, apps, voice, settings, search, registries.
+- Read-only shared conversation view (`/share/:token`) resolved through a ShareProvider.
 - Rich Content Protocol with Zod validation and 16 block types plus recursive collapsible/tool-result blocks.
 - Experience layer: `AIExperience`, shell, sidebar, composer (attachments, tools, dictation, RTL), message UI, model selector, projects, apps, images, voice, search, settings.
 - Provider interfaces and adapters: local storage, demo LLM, OpenAI-compatible SSE, browser STT/TTS, demo images.

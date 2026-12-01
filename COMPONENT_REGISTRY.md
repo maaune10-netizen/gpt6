@@ -40,6 +40,7 @@ All components are React 19 client components. Import paths use the published su
 | `ChatSidebar` | `sidebar` | New chat, search, images/apps/projects nav, grouped history, account menu, inline rename, menus | primitives, engines |
 | `SidebarNav`, `NewChatButton`, `SidebarToggle` | `sidebar` | Sidebar sub-surfaces | primitives |
 | `ChatView` | `chat` | Conversation header, model selector, transcript, composer, scroll-to-latest, share | composer, message |
+| `SharedView` | root barrel | Read-only `/share/:token` transcript resolved by `ShareProvider.resolveShared` |
 | `ChatMessage` | `message` | User/assistant/tool messages, markdown, rich blocks, actions, feedback, branch controls, edit, error retry | rich renderer |
 | `WelcomeScreen` | root barrel | Empty conversation with suggestions | primitives |
 | `ModelSelector` | root barrel | Registry-driven model menu with reasoning submenu | primitives |
