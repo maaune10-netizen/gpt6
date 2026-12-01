@@ -36,11 +36,12 @@ Initial unreleased build.
 - Composer reasoning selector: the active model’s reasoning levels are chosen inline; the header model menu keeps model selection only.
 - Image editor: rotate/flip/reset on a canvas and save a new copy (`ImageEngine.addEdited`); the source image is untouched.
 - ⌘K now includes matching projects (name/description) and opens them directly; `ReasoningSelector` and `ImageEditorDialog` are exported from the React root.
+- Reopenable `OnboardingTour` with a spotlight on the composer/sidebar and keyboard dismissal; entry under the account menu.
 
 ### Verified
 
 - 61 unit/component tests (core 37, adapters 11, react 13).
-- 35 Playwright tests: functional, persistence, tools, images with references/menu, sharing, archive restore, memory, cross-tab, docs, button contrast in both themes, drawer/segmented controls, mobile, six widths, RTL, two axe scans.
+- 36 Playwright tests: functional, persistence, tools, images with references/menu, sharing, archive restore, memory, cross-tab, docs, button contrast in both themes, drawer/segmented controls, mobile, six widths, RTL, two axe scans.
 - Clean external project: CLI init/add, standalone and full imports, typecheck, Vite build, preview smoke.
 - Lint, typecheck and production builds for all 14 workspace tasks.
 

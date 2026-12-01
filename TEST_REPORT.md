@@ -54,7 +54,7 @@ pnpm build       # 9 tasks successful
 pnpm test:e2e
 ```
 
-**35 passed (~82 s)** across five projects:
+**36 passed (~85 s)** across five projects:
 
 | Project | Test | Verified |
 | --- | --- | --- |
@@ -86,6 +86,7 @@ pnpm test:e2e
 | demo | command palette | ⌘K commands visible; Temporary chat opens from the palette |
 | demo | composer reasoning levels | Auto → Deep selected inline; message still streams |
 | demo | image edit copy | Rotate + Save copy creates an `(edited)` generation, source intact |
+| demo | product tour | Step 1→2, Escape closes the dialog |
 | a11y | welcome axe scan | Zero serious/critical WCAG 2 A/AA violations |
 | a11y | conversation + settings axe scan | Zero serious/critical violations |
 | mobile | sheet navigation + send | Pixel 7 viewport, sheet open/close, message send, transcript |

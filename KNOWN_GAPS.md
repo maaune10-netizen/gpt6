@@ -31,7 +31,7 @@ Honest inventory of what is missing, limited, or unverified. Nothing here is sil
 19. **i18n:** direction and Arabic demo strings exist; there is no complete translation catalogue for all UI strings.
 20. **Settings persistence of sidebar state:** collapse state is session-local.
 21. **No drag reorder** for chats or projects.
-22. **No onboarding, upgrade, custom GPTs, tasks, automations, agents runtime.** Temporary chats are implemented and excluded from history/persistence.
+22. **No automatic first-run onboarding, upgrade, custom GPTs, tasks, automations or agents runtime.** A reopenable product tour exists from the account menu; temporary chats are implemented and excluded from history/persistence.
 23. **Search** is local by default; no project-content search beyond conversation text and titles.
 
 ## Packaging and docs

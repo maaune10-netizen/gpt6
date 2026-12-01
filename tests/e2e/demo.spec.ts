@@ -372,3 +372,16 @@ test("edits a generated image into a saved copy", async ({ page }) => {
   await expect(page.getByText("Edited copy saved", { exact: true })).toBeVisible();
   await expect(page.getByText(/\(edited\)/).first()).toBeVisible();
 });
+
+test("reopens the product tour from the account menu", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: /You/ }).click();
+  await page.getByRole("menuitem", { name: "Take a tour" }).click();
+  const dialog = page.getByRole("dialog");
+  await expect(dialog).toContainText("Step 1 of 3");
+  await expect(dialog).toContainText("Write your first message");
+  await dialog.getByRole("button", { name: "Next" }).click();
+  await expect(dialog).toContainText("Step 2 of 3");
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+});

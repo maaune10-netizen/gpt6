@@ -29,3 +29,4 @@ export * from "./images/image-editor";
 export * from "./settings/settings-page";
 export * from "./search/search-dialog";
 export * from "./voice/voice-panel";
+export * from "./onboarding/onboarding-tour";

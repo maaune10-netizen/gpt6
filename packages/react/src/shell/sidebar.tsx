@@ -10,6 +10,7 @@ import {
   Sun,
   UserRound,
   CircleHelp,
+  Compass,
   MoreHorizontal,
   ArrowUpDown,
 } from "lucide-react";
@@ -37,6 +38,7 @@ import { routes } from "../routes";
 import { MenuRenderer } from "../menus/menu-renderer";
 import { conversationMenuItems, projectMenuItems } from "../menus/definitions";
 import { NewProjectDialog } from "../projects/new-project-dialog";
+import { OnboardingTour } from "../onboarding/onboarding-tour";
 import { NewChatButton, SidebarNav } from "./sidebar-nav";
 
 export interface ChatSidebarProps {
@@ -93,6 +95,7 @@ export function ChatSidebar({ className, onNavigate, forceVisible }: ChatSidebar
   const [deleting, setDeleting] = React.useState<Conversation | Project | null>(null);
   const [newProjectOpen, setNewProjectOpen] = React.useState(false);
   const [projectsOpen, setProjectsOpen] = React.useState(true);
+  const [tourOpen, setTourOpen] = React.useState(false);
 
   const projectList = projects.order
     .map((id) => projects.projects[id])
@@ -166,6 +169,7 @@ export function ChatSidebar({ className, onNavigate, forceVisible }: ChatSidebar
 
   return (
     <aside
+      data-onboarding="sidebar"
       className={cn(
         "flex h-full w-[var(--ax-sidebar-width)] shrink-0 flex-col border-e border-ax-border bg-ax-surface",
         className,
@@ -501,6 +505,9 @@ export function ChatSidebar({ className, onNavigate, forceVisible }: ChatSidebar
               </DropdownMenuRadioItem>
             </DropdownMenuRadioGroup>
             <DropdownMenuSeparator />
+            <DropdownMenuItem icon={<Compass />} onSelect={() => setTourOpen(true)}>
+              Take a tour
+            </DropdownMenuItem>
             <DropdownMenuItem
               icon={<CircleHelp />}
               onSelect={() => navigate(routes.settings("help"))}
@@ -519,6 +526,30 @@ export function ChatSidebar({ className, onNavigate, forceVisible }: ChatSidebar
           </DropdownMenuContent>
         </DropdownMenu>
       </div>
+
+      <OnboardingTour
+        open={tourOpen}
+        onOpenChange={setTourOpen}
+        steps={[
+          {
+            title: "Write your first message",
+            description:
+              "The composer accepts text, files, tools, apps, dictation and a reasoning level. Enter sends, Shift+Enter adds a line.",
+            target: '[data-onboarding="composer"]',
+          },
+          {
+            title: "Your workspace",
+            description:
+              "Chats, projects, images, apps and settings live in the sidebar. Pin or archive conversations from their menu.",
+            target: '[data-onboarding="sidebar"]',
+          },
+          {
+            title: "Find anything",
+            description:
+              "Press ⌘K or Ctrl+K to search chats and projects or run commands such as Temporary chat.",
+          },
+        ]}
+      />
 
       <NewProjectDialog
         open={newProjectOpen}

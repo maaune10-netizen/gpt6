@@ -321,6 +321,7 @@ export function ChatComposer({
 
   return (
     <div
+      data-onboarding="composer"
       className={cn("w-full", className)}
       onDragEnter={(event) => {
         if (!event.dataTransfer.types.includes("Files")) return;

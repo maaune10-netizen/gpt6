@@ -67,6 +67,7 @@ All components are React 19 client components. Import paths use the published su
 | `ImageEditorDialog` | `image-editor` | Canvas rotate/flip, reset, save-as-new-copy; cross-origin export error | primitives |
 | `SettingsPage` | `settings` | 9 sections with behavioural controls | settings store |
 | `SearchDialog` | `search` | ⌘K command palette + debounced chat/project search, arrow/Enter selection | search provider |
+| `OnboardingTour` | `onboarding-tour` | Step list, target spotlight, Back/Next/Skip, Escape, focus on Next | primitives |
 | `VoicePanel` | `voice` | Orb, status, transcript, mute, interrupt, end | voice engine |
 
 ## Hooks
