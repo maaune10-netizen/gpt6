@@ -14,7 +14,8 @@ interface ExperienceProviders {
   realtimeVoice?: RealtimeVoiceProvider;
   applications?: ApplicationsProvider;
   share?: ShareProvider;
-  auth?: { getUser(): Promise<UserProfile | null>; signOut(): Promise<void> };
+  memory?: MemoryProvider;
+  auth?: AuthenticationProvider;
 }
 ```
 
@@ -126,6 +127,10 @@ Composer uploads use progress callbacks; failures mark the attachment and keep i
 ## Share
 
 `ShareProvider` creates and revokes public links. The demo wires a localStorage-based provider whose URLs are local-instance links, labelled as such; production requires a backend that authorises reads.
+
+## Memory and authentication
+
+`MemoryProvider` exposes `add`, `list`, `remove` and optional `search` over `MemoryRecord`s; the settings flag controls whether a host should extract/inject memories. `AuthenticationProvider` owns `getUser`, `signOut` and an optional `signIn`; the demo runs as a guest profile, so no login is faked.
 
 ## Test providers
 

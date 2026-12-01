@@ -59,6 +59,23 @@ export interface EmbeddingProvider {
   embed(texts: string[]): Promise<number[][]>;
 }
 
+/** Durable user memories. The chat engine can include enabled records in context. */
+export interface MemoryProvider {
+  id: string;
+  add(input: { content: string; conversationId?: string }): Promise<MemoryRecord>;
+  list(): Promise<MemoryRecord[]>;
+  remove(id: string): Promise<void>;
+  search?(query: string): Promise<MemoryRecord[]>;
+}
+
+export interface AuthenticationProvider {
+  id: string;
+  getUser(): Promise<UserProfile | null>;
+  signOut(): Promise<void>;
+  /** Optional interactive flow owned by the host application. */
+  signIn?(): Promise<UserProfile>;
+}
+
 /* ------------------------------------------------------------------ */
 /* Persistence                                                         */
 /* ------------------------------------------------------------------ */
@@ -256,8 +273,6 @@ export interface ExperienceProviders {
   realtimeVoice?: RealtimeVoiceProvider;
   applications?: ApplicationsProvider;
   share?: ShareProvider;
-  auth?: {
-    getUser(): Promise<UserProfile | null>;
-    signOut(): Promise<void>;
-  };
+  memory?: MemoryProvider;
+  auth?: AuthenticationProvider;
 }
