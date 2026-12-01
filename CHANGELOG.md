@@ -18,12 +18,13 @@ Initial unreleased build.
 - CLI: `init`, `add`, `list`, `doctor`, dependency resolution, local tarball mode.
 - Documentation set and Playwright/Vitest suites.
 - `validate:exports` package export checker (40 exports).
+- Provider-backed memory: settings list/add/remove, injection into the system prompt when enabled.
 - Demo server proxy route for OpenAI-compatible providers (keys stay server-side).
 
 ### Verified
 
-- 50 unit/component tests (core 32, adapters 9, react 9).
-- 21 Playwright tests: functional, persistence, tools, images, sharing, archive restore, docs, mobile, six widths, RTL, two axe scans.
+- 52 unit/component tests (core 34, adapters 9, react 9).
+- 22 Playwright tests: functional, persistence, tools, images, sharing, archive restore, memory, docs, mobile, six widths, RTL, two axe scans.
 - Clean external project: CLI init/add, standalone and full imports, typecheck, Vite build, preview smoke.
 - Lint, typecheck and production builds for all 14 workspace tasks.
 

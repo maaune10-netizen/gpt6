@@ -17,6 +17,7 @@ import {
   Settings2,
   Shield,
   Sparkles,
+  Trash2,
 } from "lucide-react";
 import { Badge } from "@ai-experience/primitives/display";
 import { Button } from "@ai-experience/primitives/button";
@@ -62,6 +63,7 @@ export function SettingsPage({ section = "general" }: SettingsPageProps) {
   const { navigate, setTheme } = useExperienceUi();
   const { toast } = useToast();
   const [confirmDeleteAll, setConfirmDeleteAll] = React.useState(false);
+  const [memoryDraft, setMemoryDraft] = React.useState("");
   const active = (SECTIONS.find((item) => item.id === section)?.id ?? "general") as SectionId;
 
   const archived = chat.order
@@ -297,6 +299,57 @@ export function SettingsPage({ section = "general" }: SettingsPageProps) {
                   aria-label="Enable memory"
                 />
               </Row>
+              <div className="rounded-xl border border-ax-border p-3">
+                {experience.providers.memory ? (
+                  <>
+                    <p className="text-ax-sm font-medium">
+                      Saved memories ({profile.memories.length})
+                    </p>
+                    <ul className="mt-2 space-y-1">
+                      {profile.memories.length === 0 ? (
+                        <li className="text-ax-sm text-ax-muted">No memories yet.</li>
+                      ) : (
+                        profile.memories.map((memory) => (
+                          <li key={memory.id} className="flex items-center gap-2 text-ax-sm">
+                            <span className="min-w-0 flex-1">{memory.content}</span>
+                            <Button
+                              variant="ghost"
+                              size="icon-sm"
+                              aria-label={`Forget ${memory.content}`}
+                              onClick={() => void experience.removeMemory(memory.id)}
+                            >
+                              <Trash2 className="size-3.5" />
+                            </Button>
+                          </li>
+                        ))
+                      )}
+                    </ul>
+                    <form
+                      className="mt-3 flex gap-2"
+                      onSubmit={(event) => {
+                        event.preventDefault();
+                        void experience.addMemory(memoryDraft).then(() => setMemoryDraft(""));
+                      }}
+                    >
+                      <Input
+                        value={memoryDraft}
+                        onChange={(event) => setMemoryDraft(event.target.value)}
+                        placeholder="Add a fact to remember"
+                        aria-label="New memory"
+                      />
+                      <Button type="submit" variant="secondary" disabled={!memoryDraft.trim()}>
+                        Add
+                      </Button>
+                    </form>
+                  </>
+                ) : (
+                  <p className="text-ax-sm text-ax-muted">
+                    Memory storage is not configured for this deployment. Provide a{" "}
+                    <code>MemoryProvider</code> to extract and inject durable facts; the toggle
+                    above only takes effect when one is present.
+                  </p>
+                )}
+              </div>
             </Section>
           ) : null}
 

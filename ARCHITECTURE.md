@@ -75,7 +75,7 @@ State is a plain observable store (`getState`, `subscribe`, `setState`); React b
 - Streaming is provider-driven: `LLMProvider.stream(request)` returns an `AsyncIterable<LLMEvent>`. Events: `delta`, `reasoning`, `tool-call`, `sources`, `rich`, `usage`, `done`, `error`.
 - Every generation owns an `AbortController`. `stop()` aborts; partial content is retained and marked `stopped`.
 - Tool calls: the engine executes tools registered with `execute`, appends a `tool` message, sets it as the active leaf so the result is visible, and re-invokes the provider with the tool result (max 3 rounds). Tools without an executor surface an explicit error instead of pretending to run.
-- Context building (`buildContextMessages`) merges the system prompt, project instructions, project file names, selected tools, user settings, and the visible message path. Attachments are described to the provider with name, MIME type, size and URL.
+- Context building (`buildContextMessages`) merges the system prompt, project instructions, project file names, selected tools, user settings, and the visible message path. Attachments are described to the provider with name, MIME type, size and URL. Enabled memories from a `MemoryProvider` are injected as system context when the settings flag is on.
 - Errors become message state (`status: "error"`) with an inline retry, and a conversation-level error state.
 
 Data model highlights:

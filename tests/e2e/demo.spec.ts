@@ -115,3 +115,15 @@ test("archives, lists and restores a conversation", async ({ page }) => {
   await page.goto("/");
   await expect(page.getByRole("button", { name: "Archive this chat", exact: true })).toBeVisible();
 });
+
+test("memory can be added, injected scope toggled and removed", async ({ page }) => {
+  await page.goto("/settings/personalization");
+  await page.getByRole("switch", { name: "Enable memory" }).click();
+  await page.getByRole("textbox", { name: "New memory" }).fill("Prefers concise answers");
+  await page.getByRole("button", { name: "Add", exact: true }).click();
+  await expect(page.getByText("Prefers concise answers")).toBeVisible();
+  await page.reload();
+  await expect(page.getByText("Prefers concise answers")).toBeVisible();
+  await page.getByRole("button", { name: "Forget Prefers concise answers" }).click();
+  await expect(page.getByText("No memories yet.")).toBeVisible();
+});

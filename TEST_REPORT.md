@@ -10,10 +10,10 @@ pnpm test   # turbo: vitest in core, adapters, react, plus no-test packages
 
 | Suite | Files | Tests | Result |
 | --- | --- | --- | --- |
-| `@ai-experience/core` | 5 | 32 | PASS |
+| `@ai-experience/core` | 5 | 34 | PASS |
 | `@ai-experience/adapters` | 1 | 9 | PASS |
 | `@ai-experience/react` (jsdom) | 1 | 9 | PASS |
-| **Total** | **7** | **50** | **PASS** |
+| **Total** | **7** | **52** | **PASS** |
 
 Coverage by behaviour (not line coverage):
 
@@ -21,7 +21,7 @@ Coverage by behaviour (not line coverage):
 - Chat engine: title derivation, streaming, stop with partial content, regenerate as sibling, branch selection, edit-as-branch, tool execution + result feedback round, provider errors, pin/archive/move/delete.
 - Engines: registry dedupe, local search ranking/filters, projects CRUD/files, settings merge/persist/reset, voice state machine + missing provider, image success/error/missing provider, app connect refusal without provider.
 - Rich Content: valid/invalid blocks, recursive collapsible, malformed rejection.
-- Experience: hydrate/save/reload round-trip, settings/projects hydration, provider capability reporting, share without provider returns null.
+- Experience: hydrate/save/reload round-trip, settings/projects hydration, provider capability reporting, share without provider returns null, memory injection only when enabled, add/remove through provider.
 - Adapters: demo provider text/tool-call/tool-result, SSE parsing (deltas, tool calls, usage), HTTP error events, localStorage save/load/migrate/clear, SSR-safe adapter, demo SVG images, browser speech support flags.
 - Components: composer Enter/Shift+Enter/stop/disabled, message markdown+code+copy, error retry, branch controls, rich block rendering, unknown custom block fallback, menu actions.
 
@@ -54,7 +54,7 @@ pnpm build       # 9 tasks successful
 pnpm test:e2e
 ```
 
-**21 passed (~44 s)** across five projects:
+**22 passed (~57 s)** across five projects:
 
 | Project | Test | Verified |
 | --- | --- | --- |
@@ -68,6 +68,7 @@ pnpm test:e2e
 | demo | archive → list → restore | Menu archive, `/archived`, restore, sidebar restore |
 | responsive | six widths (360/390/768/1024/1440/1920) | No horizontal overflow, composer visible, sidebar breakpoint |
 | responsive | Arabic RTL + reload | Language select, `dir=rtl`, persistence, no overflow |
+| demo | memory add / persist / forget | Provider-backed list, reload, delete |
 | docs | pages render | Overview, composer page, rich content page |
 | docs | live composer streams | Engine + deterministic provider inside docs |
 | docs | theme lab applies overrides | Colour input and live preview |

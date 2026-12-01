@@ -6,6 +6,7 @@ import type {
   AppDefinition,
   Conversation,
   ExperienceProviders,
+  MemoryRecord,
   ModelDefinition,
   ToolDefinition,
 } from "@ai-experience/core";
@@ -219,8 +220,45 @@ function createProviders(): ExperienceProviders {
     stt: createBrowserSTT(),
     tts: createBrowserTTS(),
     share: createLocalShareProvider(),
+    memory: createLocalMemoryProvider(),
     applications: undefined,
     search: undefined,
+  };
+}
+
+function createLocalMemoryProvider() {
+  const KEY = "ai-experience-demo:memories";
+  const read = (): MemoryRecord[] => {
+    try {
+      return JSON.parse(window.localStorage.getItem(KEY) ?? "[]") as MemoryRecord[];
+    } catch {
+      return [];
+    }
+  };
+  const write = (records: MemoryRecord[]) =>
+    window.localStorage.setItem(KEY, JSON.stringify(records));
+
+  return {
+    id: "local-memory",
+    async list() {
+      return read();
+    },
+    async add({ content, conversationId }: { content: string; conversationId?: string }) {
+      const timestamp = new Date().toISOString();
+      const record: MemoryRecord = {
+        id: `mem_${Date.now().toString(36)}`,
+        content,
+        createdAt: timestamp,
+        updatedAt: timestamp,
+        sourceConversationId: conversationId,
+        enabled: true,
+      };
+      write([...read().filter((item) => item.content !== content), record]);
+      return record;
+    },
+    async remove(id: string) {
+      write(read().filter((record) => record.id !== id));
+    },
   };
 }
 

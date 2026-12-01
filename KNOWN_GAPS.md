@@ -19,7 +19,7 @@ Honest inventory of what is missing, limited, or unverified. Nothing here is sil
 10. **Realtime voice** needs a provider; only browser dictation/TTS are wired. The orb shows states, but no audio session was tested with a realtime provider.
 11. **Image editing/inpainting** and reference-image uploads are not implemented; generation, gallery, regenerate, download and delete are.
 12. **Storage cancel/resume** is not exposed in the composer UI (progress, retry-by-remove and error states are).
-13. **Memory** is a settings flag and type (`MemoryRecord`) without a MemoryProvider implementation; no memories are extracted or injected.
+13. **Memory** has a provider contract, demo adapter, settings UI and conditional prompt injection, but no automatic extraction from conversations; memories are added manually.
 14. **Notifications** are in-app toasts only; no push/email.
 15. **Authentication** is a guest profile; `signOut` is wired, no login UI.
 

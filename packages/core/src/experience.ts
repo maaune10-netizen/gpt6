@@ -11,6 +11,7 @@ import { Registry } from "./registry";
 import { LocalSearchProvider } from "./search/local";
 import type {
   AppDefinition,
+  MemoryRecord,
   ModelDefinition,
   ToolDefinition,
   UserProfile,
@@ -34,6 +35,7 @@ export interface ExperienceState {
   ready: boolean;
   error: string | null;
   profile: UserProfile;
+  memories: MemoryRecord[];
 }
 
 const GUEST_PROFILE: UserProfile = {
@@ -103,12 +105,17 @@ export class Experience {
       systemPrompt: config.systemPrompt,
       getProjects: () => this.projects.getState().projects,
       getSettings: () => this.settings.getState(),
+      getMemories: () =>
+        this.settings.getState().memoryEnabled
+          ? this.store.getState().memories.filter((memory) => memory.enabled)
+          : [],
       persist: () => this.scheduleSave(),
     });
     this.store = createStore<ExperienceState>({
       ready: false,
       error: null,
       profile: GUEST_PROFILE,
+      memories: [],
     });
   }
 
@@ -154,7 +161,15 @@ export class Experience {
       }
 
       const profile = (await this.providers.auth?.getUser()) ?? persisted?.profile ?? GUEST_PROFILE;
-      this.store.setState({ ready: true, error: null, profile });
+      let memories = persisted?.memories ?? [];
+      if (this.providers.memory) {
+        try {
+          memories = await this.providers.memory.list();
+        } catch {
+          // Keep persisted memories when the provider is temporarily unavailable.
+        }
+      }
+      this.store.setState({ ready: true, error: null, profile, memories });
 
       if (this.providers.applications) await this.apps.load();
       if (!this.providers.persistence) this.store.setState((prev) => ({ ...prev, ready: true }));
@@ -171,6 +186,7 @@ export class Experience {
         ready: true,
         error: error instanceof Error ? error.message : String(error),
         profile: GUEST_PROFILE,
+        memories: [],
       });
     }
   };
@@ -198,6 +214,7 @@ export class Experience {
       projectOrder,
       settings: this.settings.getState(),
       profile: this.store.getState().profile,
+      memories: this.store.getState().memories,
       models: this.models.list(),
       images: imageOrder
         .map((id) => generations[id])
@@ -221,6 +238,37 @@ export class Experience {
     }
     clearTimeout(this.saveTimer);
     this.chat.flush();
+  };
+
+  refreshMemories = async (): Promise<MemoryRecord[]> => {
+    const provider = this.providers.memory;
+    if (!provider) return this.store.getState().memories;
+    const memories = await provider.list();
+    this.store.setState((prev) => ({ ...prev, memories }));
+    return memories;
+  };
+
+  addMemory = async (content: string, conversationId?: string): Promise<MemoryRecord | null> => {
+    const trimmed = content.trim();
+    if (!trimmed) return null;
+    const provider = this.providers.memory;
+    if (!provider) return null;
+    const record = await provider.add({ content: trimmed, conversationId });
+    this.store.setState((prev) => ({
+      ...prev,
+      memories: [...prev.memories.filter((m) => m.id !== record.id), record],
+    }));
+    this.scheduleSave();
+    return record;
+  };
+
+  removeMemory = async (id: string): Promise<void> => {
+    await this.providers.memory?.remove(id);
+    this.store.setState((prev) => ({
+      ...prev,
+      memories: prev.memories.filter((memory) => memory.id !== id),
+    }));
+    this.scheduleSave();
   };
 
   shareConversation = async (conversationId: string): Promise<string | null> => {

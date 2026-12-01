@@ -18,6 +18,7 @@ export interface ContextOptions {
   selectedToolIds?: string[];
   systemPrompt?: string;
   userSettings?: { personalization?: { customInstructions?: string; nickname?: string } };
+  memories?: { content: string; enabled: boolean }[];
 }
 
 export function describeAttachments(attachments: Attachment[] | undefined): string {
@@ -44,7 +45,8 @@ export function toLLMMessages(messages: Message[]): LLMMessage[] {
 }
 
 export function buildContextMessages(options: ContextOptions): LLMMessage[] {
-  const { conversation, project, tools, selectedToolIds, systemPrompt, userSettings } = options;
+  const { conversation, project, tools, selectedToolIds, systemPrompt, userSettings, memories } =
+    options;
   const systemParts: string[] = [];
   if (systemPrompt) systemParts.push(systemPrompt);
 
@@ -52,6 +54,15 @@ export function buildContextMessages(options: ContextOptions): LLMMessage[] {
     .filter(Boolean)
     .join("\n\n");
   if (instructions) systemParts.push(instructions);
+
+  const activeMemories = (memories ?? []).filter(
+    (memory) => memory.enabled && memory.content.trim(),
+  );
+  if (activeMemories.length) {
+    systemParts.push(
+      `User memories (use when relevant):\n${activeMemories.map((memory) => `- ${memory.content}`).join("\n")}`,
+    );
+  }
 
   if (project?.files.length) {
     systemParts.push(

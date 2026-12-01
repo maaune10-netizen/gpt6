@@ -130,7 +130,7 @@ Composer uploads use progress callbacks; failures mark the attachment and keep i
 
 ## Memory and authentication
 
-`MemoryProvider` exposes `add`, `list`, `remove` and optional `search` over `MemoryRecord`s; the settings flag controls whether a host should extract/inject memories. `AuthenticationProvider` owns `getUser`, `signOut` and an optional `signIn`; the demo runs as a guest profile, so no login is faked.
+`MemoryProvider` exposes `add`, `list`, `remove` and optional `search` over `MemoryRecord`s. When the settings memory flag is on, `Experience` loads the provider list and the chat engine injects enabled records into the system prompt. The demo stores memories in `localStorage`; extraction from conversations remains manual. `AuthenticationProvider` owns `getUser`, `signOut` and an optional `signIn`; the demo runs as a guest profile, so no login is faked.
 
 ## Test providers
 

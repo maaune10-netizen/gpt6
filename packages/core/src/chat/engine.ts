@@ -10,6 +10,7 @@ import type {
   ToolCall,
   ToolDefinition,
   UserSettings,
+  MemoryRecord,
 } from "../types";
 import type { LLMMessage, LLMProvider } from "../providers";
 import type { Registry } from "../registry";
@@ -36,6 +37,7 @@ export interface ChatEngineOptions {
   systemPrompt?: string;
   getProjects?: () => Record<string, Project>;
   getSettings?: () => UserSettings | undefined;
+  getMemories?: () => MemoryRecord[];
   initial?: Partial<ChatSnapshot>;
   persist?: (snapshot: ChatSnapshot) => void;
   idFactory?: (prefix: string) => string;
@@ -599,6 +601,7 @@ export class ChatEngine {
         selectedToolIds: options?.toolIds,
         systemPrompt: this.options.systemPrompt,
         userSettings: this.options.getSettings?.(),
+        memories: this.options.getMemories?.(),
       });
 
       for (;;) {
