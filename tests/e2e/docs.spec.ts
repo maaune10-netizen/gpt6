@@ -28,3 +28,16 @@ test("theme lab applies overrides", async ({ page }) => {
   await page.getByLabel("accent color").fill("#ff0000");
   await expect(page.getByText("Live preview")).toBeVisible();
 });
+
+test("primitives playground renders live controls", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "Primitives" }).click();
+  await expect(page.getByRole("heading", { name: "Primitives" })).toBeVisible();
+  await page.getByRole("button", { name: "Open dialog" }).click();
+  await expect(page.getByRole("dialog")).toContainText("Example dialog");
+  await page.keyboard.press("Escape");
+  await page.getByRole("button", { name: "Show toast" }).click();
+  await expect(page.getByText("Toast from the playground", { exact: true })).toBeVisible();
+  await page.getByRole("switch", { name: "Preview RTL" }).click();
+  await expect(page.getByLabel("RTL input")).toBeVisible();
+});

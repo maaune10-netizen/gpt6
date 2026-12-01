@@ -13,7 +13,34 @@ import {
   useExperience,
 } from "@ai-experience/react";
 import { visibleMessages } from "@ai-experience/core/branches";
-import { Button, SearchInput, ToastProvider, TooltipProvider, cn } from "@ai-experience/primitives";
+import {
+  Badge,
+  Button,
+  Checkbox,
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+  EmptyState,
+  ErrorState,
+  FileCard,
+  Input,
+  Label,
+  Progress,
+  RadioGroup,
+  RadioGroupItem,
+  SearchInput,
+  Skeleton,
+  Spinner,
+  Switch,
+  Textarea,
+  ToastProvider,
+  TooltipProvider,
+  cn,
+  useToast,
+} from "@ai-experience/primitives";
 import {
   createTestProvider,
   textEvents,
@@ -42,6 +69,7 @@ const NAV = [
     title: "Components",
     items: [
       ["button", "Button"],
+      ["primitives", "Primitives"],
       ["composer", "Chat composer"],
       ["rich-content", "Rich content"],
       ["menus", "Context menus"],
@@ -330,6 +358,175 @@ const MENU_ITEMS = [
   },
 ];
 
+function PrimitivesGallery() {
+  const { toast } = useToast();
+  const [checked, setChecked] = React.useState(true);
+  const [radio, setRadio] = React.useState("balanced");
+  const [enabled, setEnabled] = React.useState(true);
+  const [progress, setProgress] = React.useState(40);
+  const [failed, setFailed] = React.useState(true);
+  const [rtl, setRtl] = React.useState(false);
+
+  return (
+    <div>
+      <h1 className="text-ax-2xl font-semibold">Primitives</h1>
+      <p className="mt-1 text-ax-base text-ax-muted">
+        The visual layer every system composes. Each control below is live.
+      </p>
+
+      <Section title="Button" description="Variants, sizes, loading and disabled.">
+        <Example title="Variants">
+          <div className="flex flex-wrap gap-2">
+            {(["primary", "secondary", "outline", "ghost", "danger", "link"] as const).map(
+              (variant) => (
+                <Button key={variant} variant={variant}>
+                  {variant}
+                </Button>
+              ),
+            )}
+          </div>
+        </Example>
+        <Example title="Sizes and states">
+          <div className="flex flex-wrap items-center gap-2">
+            <Button size="sm">Small</Button>
+            <Button size="md">Medium</Button>
+            <Button size="lg">Large</Button>
+            <Button loading>Loading</Button>
+            <Button disabled>Disabled</Button>
+          </div>
+        </Example>
+      </Section>
+
+      <Section title="Inputs" description="Text, textarea, checkbox, radio, switch.">
+        <div className="grid gap-4 md:grid-cols-2">
+          <div className="space-y-1.5">
+            <Label htmlFor="docs-input">Input</Label>
+            <Input id="docs-input" placeholder="Type here…" />
+          </div>
+          <div className="space-y-1.5">
+            <Label htmlFor="docs-search">Search input</Label>
+            <SearchInput placeholder="Search…" aria-label="Search components" />
+          </div>
+          <div className="space-y-1.5 md:col-span-2">
+            <Label htmlFor="docs-textarea">Textarea</Label>
+            <Textarea id="docs-textarea" placeholder="Longer text…" rows={3} />
+          </div>
+          <label className="flex items-center gap-2 text-ax-sm">
+            <Checkbox checked={checked} onCheckedChange={(value) => setChecked(value === true)} />
+            Checkbox ({checked ? "checked" : "unchecked"})
+          </label>
+          <label className="flex items-center gap-2 text-ax-sm">
+            <Switch checked={enabled} onCheckedChange={setEnabled} aria-label="Enable feature" />
+            Switch ({enabled ? "on" : "off"})
+          </label>
+          <div className="md:col-span-2">
+            <p className="mb-2 text-ax-sm font-medium">Radio group</p>
+            <RadioGroup value={radio} onValueChange={setRadio} className="flex gap-4">
+              {["fast", "balanced", "thorough"].map((value) => (
+                <label key={value} className="flex items-center gap-2 text-ax-sm capitalize">
+                  <RadioGroupItem value={value} />
+                  {value}
+                </label>
+              ))}
+            </RadioGroup>
+          </div>
+        </div>
+      </Section>
+
+      <Section title="Feedback" description="Badges, spinners, skeletons, progress, toasts.">
+        <Example title="Inline">
+          <div className="flex flex-wrap items-center gap-2">
+            <Badge>Default</Badge>
+            <Badge variant="accent">Accent</Badge>
+            <Badge variant="success">Success</Badge>
+            <Badge variant="warning">Warning</Badge>
+            <Badge variant="danger">Danger</Badge>
+            <Spinner label="Loading example" />
+            <Skeleton className="h-4 w-24" />
+          </div>
+          <div className="mt-4 flex items-center gap-3">
+            <Progress value={progress} className="w-40" />
+            <Button
+              size="sm"
+              variant="secondary"
+              onClick={() => setProgress((value) => (value >= 100 ? 0 : value + 20))}
+            >
+              {progress}%
+            </Button>
+            <Button
+              size="sm"
+              onClick={() =>
+                toast({
+                  title: "Saved",
+                  description: "Toast from the playground",
+                  variant: "success",
+                })
+              }
+            >
+              Show toast
+            </Button>
+          </div>
+        </Example>
+      </Section>
+
+      <Section title="Overlays" description="Dialog with focus trap and escape handling.">
+        <Dialog>
+          <DialogTrigger asChild>
+            <Button variant="secondary">Open dialog</Button>
+          </DialogTrigger>
+          <DialogContent>
+            <DialogHeader>
+              <DialogTitle>Example dialog</DialogTitle>
+              <DialogDescription>
+                Radix manages focus, aria attributes and escape. Content is projected into a portal.
+              </DialogDescription>
+            </DialogHeader>
+            <p className="text-ax-sm text-ax-muted">Try Tab, Shift+Tab and Escape.</p>
+          </DialogContent>
+        </Dialog>
+      </Section>
+
+      <Section title="States" description="Empty, error and file cards.">
+        <div className="grid gap-3 md:grid-cols-3">
+          <div className="rounded-xl border border-ax-border">
+            <EmptyState title="Nothing here" description="Empty state with a next action." />
+          </div>
+          <div className="rounded-xl border border-ax-border p-3">
+            {failed ? (
+              <ErrorState
+                title="Could not load"
+                description="Retry toggles this state."
+                onRetry={() => setFailed(false)}
+              />
+            ) : (
+              <Button variant="secondary" onClick={() => setFailed(true)}>
+                Show error
+              </Button>
+            )}
+          </div>
+          <div className="rounded-xl border border-ax-border p-3">
+            <FileCard name="brief.pdf" mimeType="application/pdf" size={148_000} />
+          </div>
+        </div>
+      </Section>
+
+      <Section title="RTL" description="Logical properties mirror the layout.">
+        <div className="mb-2 flex items-center gap-2">
+          <Switch checked={rtl} onCheckedChange={setRtl} aria-label="Preview RTL" />
+          <span className="text-ax-sm">Preview RTL</span>
+        </div>
+        <div dir={rtl ? "rtl" : "ltr"} className="rounded-xl border border-ax-border p-4">
+          <div className="flex flex-wrap items-center gap-2">
+            <Button variant="primary">Primary</Button>
+            <Input placeholder="اسم" aria-label="RTL input" className="w-40" />
+            <Badge variant="success">تم</Badge>
+          </div>
+        </div>
+      </Section>
+    </div>
+  );
+}
+
 export function DocsApp() {
   const [slug, setSlug] = React.useState<Slug>("overview");
   const [dark, setDark] = React.useState(true);
@@ -545,6 +742,8 @@ export function DocsApp() {
                     </Section>
                   </>
                 ) : null}
+
+                {slug === "primitives" ? <PrimitivesGallery /> : null}
 
                 {slug === "composer" ? (
                   <>

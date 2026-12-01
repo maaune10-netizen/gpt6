@@ -75,7 +75,7 @@ Scope: library systems as a whole plus the demo app. “Verified” means an aut
 | --- | --- | --- |
 | Visual parity | BLOCKED | Reference page returns Cloudflare “Just a moment…”, no authenticated session available |
 | Interaction parity | PARTIAL | Implemented from the documented feature inventory; verified against our test suite, not the live reference |
-| Functional coverage | PASS | Core 34, adapters 9, components 9, e2e 22 (incl. 2 axe, 6 widths, RTL) |
+| Functional coverage | PASS | Core 34, adapters 9, components 9, e2e 24 (incl. 2 axe, 6 widths, RTL) |
 | Reusability | PASS | Clean external project install, subpath imports, example app |
 | Documentation | PASS | This repository’s docs set |
 | Accessibility | PARTIAL | Automated axe only; no manual screen-reader session |

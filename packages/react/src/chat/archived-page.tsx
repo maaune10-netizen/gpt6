@@ -61,6 +61,7 @@ export function ArchivedPage() {
                     navigate(routes.chat(conversation.id));
                   }}
                   className="min-w-0 flex-1 text-start"
+                  aria-label={conversation.title}
                 >
                   <span className="block truncate text-ax-base font-medium">
                     {conversation.title}

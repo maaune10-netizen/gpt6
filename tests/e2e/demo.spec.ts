@@ -127,3 +127,23 @@ test("memory can be added, injected scope toggled and removed", async ({ page })
   await page.getByRole("button", { name: "Forget Prefers concise answers" }).click();
   await expect(page.getByText("No memories yet.")).toBeVisible();
 });
+
+test("second tab sees conversations and cross-tab archive updates", async ({ page, context }) => {
+  await page.goto("/");
+  const composer = page.getByRole("textbox", { name: "Message composer" });
+  await composer.fill("Cross tab chat");
+  await composer.press("Enter");
+  await expect(page.getByText("Here is a concise answer.")).toBeVisible();
+
+  const second = await context.newPage();
+  await second.goto("/");
+  await expect(second.getByRole("button", { name: "Cross tab chat", exact: true })).toBeVisible();
+
+  await page.getByRole("button", { name: "More options for Cross tab chat" }).click();
+  await page.getByRole("menuitem", { name: "Archive" }).click();
+  await expect(second.getByRole("button", { name: "Cross tab chat", exact: true })).toBeHidden({
+    timeout: 10_000,
+  });
+  await second.reload();
+  await expect(second.getByRole("button", { name: "Cross tab chat", exact: true })).toHaveCount(0);
+});

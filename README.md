@@ -65,6 +65,7 @@ Styles are one import: `@ai-experience/react/styles.css` (Tailwind utilities com
 
 ## Features
 
+- Archive page with restore/permanent delete; provider-backed memory with conditional prompt injection.
 - Chat engine: streaming, stop, retry, regenerate, message editing, branch navigation, tool calls and results, attachment-aware context, error states, persistence.
 - Composer: auto-resize, Enter/Shift+Enter, drag & drop, paste, file validation and upload progress, attachments preview, tool picker, drafts, dictation, RTL, mobile layout.
 - Rich Content Protocol: markdown, code with copy, tables, SVG charts, images and galleries, sources, file cards, cards, forms, progress, search results, collapsible sections, tool results, custom blocks. Validated with Zod; raw HTML is never executed.

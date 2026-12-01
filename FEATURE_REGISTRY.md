@@ -33,7 +33,7 @@ Status meanings: **PASS** = implemented, exercised by automated tests in this re
 | F-8.20 | Extended features | DEFERRED | Command palette via search; no custom GPTs, agents, tasks, automations, temporary-chat toggle, onboarding tour, upgrade flows |
 | F-CLI | CLI & registry | PASS | `init/add/list/doctor`, local tarball mode, clean-project build; see CLI_GUIDE |
 | F-DEMO | Demo application | PASS | Next.js app uses only public APIs; e2e suite drives it |
-| F-DOCS | Documentation + playground | PASS | Live examples, theme lab, embedded full experience; e2e docs suite |
+| F-DOCS | Documentation + playground | PASS | Live examples, primitives gallery, theme lab, embedded full experience; e2e docs suite |
 | F-A11Y | Accessibility | PARTIAL | Axe: no serious/critical violations on welcome, conversation, settings; not a full manual screen-reader audit |
 | F-I18N | Arabic/RTL | PARTIAL | Direction + persistence verified by e2e (Arabic select → RTL, reload); logical properties; no full translation catalogue |
 | F-PERF | Performance | PASS | Measured bundles, subpath tree-shaking; see PERFORMANCE_REPORT |

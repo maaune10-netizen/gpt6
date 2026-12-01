@@ -97,7 +97,10 @@ export function ChatSidebar({ className, onNavigate, forceVisible }: ChatSidebar
 
   const sorted = chat.order
     .map((id) => chat.conversations[id])
-    .filter((conversation): conversation is Conversation => Boolean(conversation))
+    .filter(
+      (conversation): conversation is Conversation =>
+        Boolean(conversation) && !conversation?.archived,
+    )
     .sort((a, b) => b.updatedAt.localeCompare(a.updatedAt));
   const groups = React.useMemo(() => groupConversations(sorted), [sorted]);
 

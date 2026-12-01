@@ -54,7 +54,7 @@ pnpm build       # 9 tasks successful
 pnpm test:e2e
 ```
 
-**22 passed (~57 s)** across five projects:
+**24 passed (~42 s)** across five projects:
 
 | Project | Test | Verified |
 | --- | --- | --- |
@@ -69,6 +69,8 @@ pnpm test:e2e
 | responsive | six widths (360/390/768/1024/1440/1920) | No horizontal overflow, composer visible, sidebar breakpoint |
 | responsive | Arabic RTL + reload | Language select, `dir=rtl`, persistence, no overflow |
 | demo | memory add / persist / forget | Provider-backed list, reload, delete |
+| demo | second tab + cross-tab archive | Same-context page sees history; storage event removes archived chat |
+| docs | primitives playground | Dialog focus/escape, toast, RTL preview, live controls |
 | docs | pages render | Overview, composer page, rich content page |
 | docs | live composer streams | Engine + deterministic provider inside docs |
 | docs | theme lab applies overrides | Colour input and live preview |

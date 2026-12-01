@@ -231,7 +231,7 @@ export class ChatEngine {
     if (archived && this.store.getState().activeId === id) {
       this.store.setState((prev) => ({ ...prev, activeId: null }));
     }
-    this.schedulePersist();
+    this.persistNow();
   };
 
   removeConversation = (id: string): void => {
