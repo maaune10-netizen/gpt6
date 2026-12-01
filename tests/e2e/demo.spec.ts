@@ -171,3 +171,19 @@ test("security exports data and subscription never fakes billing", async ({ page
   await expect(page.getByRole("heading", { name: "Subscription" })).toBeVisible();
   await expect(page.getByRole("button", { name: "Upgrade" })).toBeDisabled();
 });
+
+test("composer attaches a file through session storage", async ({ page }) => {
+  await page.goto("/");
+  await page.locator('input[type="file"][aria-label="Attach files"]').setInputFiles({
+    name: "notes.txt",
+    mimeType: "text/plain",
+    buffer: Buffer.from("hello attachment"),
+  });
+  await expect(page.getByText("notes.txt")).toBeVisible();
+  const composer = page.getByRole("textbox", { name: "Message composer" });
+  await composer.fill("Summarize this file");
+  await composer.press("Enter");
+  const log = page.getByRole("log", { name: "Conversation" });
+  await expect(log.getByText("Summarize this file")).toBeVisible();
+  await expect(log.getByText("notes.txt")).toBeVisible();
+});

@@ -11,9 +11,9 @@ pnpm test   # turbo: vitest in core, adapters, react, plus no-test packages
 | Suite | Files | Tests | Result |
 | --- | --- | --- | --- |
 | `@ai-experience/core` | 5 | 34 | PASS |
-| `@ai-experience/adapters` | 1 | 9 | PASS |
+| `@ai-experience/adapters` | 1 | 11 | PASS |
 | `@ai-experience/react` (jsdom) | 1 | 13 | PASS |
-| **Total** | **7** | **56** | **PASS** |
+| **Total** | **7** | **58** | **PASS** |
 
 Coverage by behaviour (not line coverage):
 
@@ -54,7 +54,7 @@ pnpm build       # 9 tasks successful
 pnpm test:e2e
 ```
 
-**27 passed (~67 s)** across five projects:
+**28 passed (~62 s)** across five projects:
 
 | Project | Test | Verified |
 | --- | --- | --- |
@@ -77,6 +77,7 @@ pnpm test:e2e
 | docs | theme lab applies overrides | Colour input and live preview |
 | docs | primary/danger contrast in both themes | Computed colors meet 4.5:1 in light and dark; primary inverts | 
 | docs | drawer + segmented control | Drawer focus/escape, segmented selection updates |
+| demo | composer attaches a file | Session storage upload, attachment chip, message attachment preserved |
 | a11y | welcome axe scan | Zero serious/critical WCAG 2 A/AA violations |
 | a11y | conversation + settings axe scan | Zero serious/critical violations |
 | mobile | sheet navigation + send | Pixel 7 viewport, sheet open/close, message send, transcript |

@@ -7,3 +7,4 @@ export {
   createBrowserTTS,
   DEMO_RICH,
 } from "./providers";
+export { createMemoryStorageProvider, type MemoryStorageProviderOptions } from "./memory-storage";

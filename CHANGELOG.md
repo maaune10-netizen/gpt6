@@ -26,11 +26,12 @@ Initial unreleased build.
 - New primitives: `ButtonGroup`, `Toggle`, `ToggleGroup`, `SegmentedControl`, `Drawer`; added to the live playground.
 - Composer: connected-app picker (app tools join the request), standalone `storage` prop, upload cancel via `AbortSignal`, and retry for failed uploads.
 - Images: up to four reference-image uploads, and a per-image three-dot menu (open, download, copy link, regenerate, delete).
+- `createMemoryStorageProvider` adapter (session object URLs, abort-aware) wired into the demo so attachments carry real file URLs.
 
 ### Verified
 
-- 56 unit/component tests (core 34, adapters 9, react 13).
-- 27 Playwright tests: functional, persistence, tools, images with references/menu, sharing, archive restore, memory, cross-tab, docs, button contrast in both themes, drawer/segmented controls, mobile, six widths, RTL, two axe scans.
+- 58 unit/component tests (core 34, adapters 11, react 13).
+- 28 Playwright tests: functional, persistence, tools, images with references/menu, sharing, archive restore, memory, cross-tab, docs, button contrast in both themes, drawer/segmented controls, mobile, six widths, RTL, two axe scans.
 - Clean external project: CLI init/add, standalone and full imports, typecheck, Vite build, preview smoke.
 - Lint, typecheck and production builds for all 14 workspace tasks.
 

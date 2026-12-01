@@ -16,6 +16,7 @@ import {
   createDemoImageProvider,
   createDemoProvider,
   createLocalStoragePersistence,
+  createMemoryStorageProvider,
   createOpenAICompatibleProvider,
 } from "@ai-experience/adapters";
 
@@ -216,6 +217,7 @@ function createProviders(): ExperienceProviders {
       ? createOpenAICompatibleProvider({ baseUrl: "/api/chat", id: "demo-proxy" })
       : createDemoProvider({ delayMs: 16 }),
     persistence,
+    storage: createMemoryStorageProvider(),
     images: createDemoImageProvider(),
     stt: createBrowserSTT(),
     tts: createBrowserTTS(),

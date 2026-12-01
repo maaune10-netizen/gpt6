@@ -8,6 +8,7 @@ import {
   createBrowserTTS,
 } from "../src/providers";
 import { createLocalStoragePersistence } from "../src/local-storage";
+import { createMemoryStorageProvider } from "../src/memory-storage";
 
 async function collect(stream: AsyncIterable<LLMEvent>): Promise<LLMEvent[]> {
   const events: LLMEvent[] = [];
@@ -170,5 +171,34 @@ describe("image and speech adapters", () => {
   it("reports browser speech support honestly", () => {
     expect(createBrowserSTT().supported).toBe(false);
     expect(createBrowserTTS().supported).toBe(false);
+  });
+});
+
+describe("memory storage adapter", () => {
+  it("uploads, resolves and removes a session file", async () => {
+    const createObjectURL = vi.fn(() => "blob:memory-file");
+    const revokeObjectURL = vi.fn();
+    vi.stubGlobal("URL", { ...URL, createObjectURL, revokeObjectURL });
+    const provider = createMemoryStorageProvider();
+    const progress = vi.fn();
+    const stored = await provider.upload(new File(["hello"], "note.txt", { type: "text/plain" }), {
+      onProgress: progress,
+    });
+    expect(stored).toMatchObject({ key: expect.stringContaining("memory:"), name: "note.txt" });
+    expect(progress).toHaveBeenLastCalledWith(100);
+    await expect(provider.getUrl(stored.key)).resolves.toBe("blob:memory-file");
+    await provider.remove(stored.key);
+    await expect(provider.getUrl(stored.key)).resolves.toBeNull();
+    expect(revokeObjectURL).toHaveBeenCalledWith("blob:memory-file");
+    vi.unstubAllGlobals();
+  });
+
+  it("refuses an already-aborted upload", async () => {
+    const provider = createMemoryStorageProvider();
+    const controller = new AbortController();
+    controller.abort();
+    await expect(
+      provider.upload(new File(["x"], "x.txt"), { signal: controller.signal }),
+    ).rejects.toMatchObject({ name: "AbortError" });
   });
 });
