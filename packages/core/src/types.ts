@@ -225,6 +225,7 @@ export interface UserSettings {
   voice: { autoReadResponses: boolean; voiceId?: string };
   defaultModelId?: string;
   archivedChatsEnabled: boolean;
+  conversationSort?: "recent" | "oldest" | "title";
 }
 
 export interface MemoryRecord {
@@ -254,4 +255,5 @@ export const DEFAULT_SETTINGS: UserSettings = {
   accessibility: { reduceMotion: false, highContrast: false, fontSize: "base" },
   voice: { autoReadResponses: false },
   archivedChatsEnabled: true,
+  conversationSort: "recent",
 };

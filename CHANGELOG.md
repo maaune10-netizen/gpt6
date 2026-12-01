@@ -29,11 +29,12 @@ Initial unreleased build.
 - `createMemoryStorageProvider` adapter (session object URLs, abort-aware) wired into the demo so attachments carry real file URLs.
 - Temporary chats: entry in New-chat options, header badge, no sharing/move actions, excluded from sidebar order, chat persistence and data export; disappearing on reload by design.
 - Offscreen transcript rows use `content-visibility: auto`; an automated 800-message conversation verifies deferred rendering and scroll reach.
+- Chat sorting: Newest, Oldest and Title A–Z from the sidebar, stored in settings and applied across reloads.
 
 ### Verified
 
 - 59 unit/component tests (core 35, adapters 11, react 13).
-- 30 Playwright tests: functional, persistence, tools, images with references/menu, sharing, archive restore, memory, cross-tab, docs, button contrast in both themes, drawer/segmented controls, mobile, six widths, RTL, two axe scans.
+- 31 Playwright tests: functional, persistence, tools, images with references/menu, sharing, archive restore, memory, cross-tab, docs, button contrast in both themes, drawer/segmented controls, mobile, six widths, RTL, two axe scans.
 - Clean external project: CLI init/add, standalone and full imports, typecheck, Vite build, preview smoke.
 - Lint, typecheck and production builds for all 14 workspace tasks.
 

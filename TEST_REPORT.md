@@ -54,7 +54,7 @@ pnpm build       # 9 tasks successful
 pnpm test:e2e
 ```
 
-**30 passed (~71 s)** across five projects:
+**31 passed (~73 s)** across five projects:
 
 | Project | Test | Verified |
 | --- | --- | --- |
@@ -80,6 +80,7 @@ pnpm test:e2e
 | demo | composer attaches a file | Session storage upload, attachment chip, message attachment preserved |
 | demo | temporary chat is ephemeral | Header badge, no share, absent from sidebar, gone after reload |
 | demo | 800-message transcript | `content-visibility: auto`, 400 rendered user rows, scrolls to message 799 |
+| demo | chat sorting | Newest → title order, persisted across reload |
 | a11y | welcome axe scan | Zero serious/critical WCAG 2 A/AA violations |
 | a11y | conversation + settings axe scan | Zero serious/critical violations |
 | mobile | sheet navigation + send | Pixel 7 viewport, sheet open/close, message send, transcript |

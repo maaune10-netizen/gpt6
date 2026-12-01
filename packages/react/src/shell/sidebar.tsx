@@ -11,6 +11,7 @@ import {
   UserRound,
   CircleHelp,
   MoreHorizontal,
+  ArrowUpDown,
 } from "lucide-react";
 import type { Conversation, Project } from "@ai-experience/core";
 import { Avatar, AvatarFallback, AvatarImage, Badge } from "@ai-experience/primitives/display";
@@ -84,6 +85,7 @@ export function ChatSidebar({ className, onNavigate, forceVisible }: ChatSidebar
   const chat = useEngineState(experience.chat);
   const projects = useEngineState(experience.projects);
   const profile = useEngineState(experience);
+  const settings = useEngineState(experience.settings);
   const { toast } = useToast();
 
   const [renamingId, setRenamingId] = React.useState<string | null>(null);
@@ -96,14 +98,31 @@ export function ChatSidebar({ className, onNavigate, forceVisible }: ChatSidebar
     .map((id) => projects.projects[id])
     .filter((project): project is Project => Boolean(project) && !project?.archived);
 
-  const sorted = chat.order
+  const sortMode = settings.conversationSort ?? "recent";
+  const baseList = chat.order
     .map((id) => chat.conversations[id])
     .filter(
       (conversation): conversation is Conversation =>
         Boolean(conversation) && !conversation?.archived,
-    )
-    .sort((a, b) => b.updatedAt.localeCompare(a.updatedAt));
-  const groups = React.useMemo(() => groupConversations(sorted), [sorted]);
+    );
+  const sorted = React.useMemo(() => {
+    if (sortMode === "oldest") {
+      return [...baseList].sort(
+        (a, b) => new Date(a.updatedAt).getTime() - new Date(b.updatedAt).getTime(),
+      );
+    }
+    if (sortMode === "title") {
+      return [...baseList].sort((a, b) => a.title.localeCompare(b.title));
+    }
+    return [...baseList].sort((a, b) => b.updatedAt.localeCompare(a.updatedAt));
+  }, [baseList, sortMode]);
+  const groups = React.useMemo(
+    () =>
+      sortMode === "recent"
+        ? groupConversations(sorted)
+        : [{ label: sortMode === "title" ? "A–Z" : "Oldest first", items: sorted }],
+    [sorted, sortMode],
+  );
 
   const closeIfMobile = () => {
     if (typeof window !== "undefined" && window.innerWidth < 768) setSidebarOpen(false);
@@ -294,7 +313,36 @@ export function ChatSidebar({ className, onNavigate, forceVisible }: ChatSidebar
 
       <div className="mt-1 flex items-center justify-between px-3">
         <h2 className="text-[11px] font-medium uppercase tracking-wide text-ax-muted">Chats</h2>
-        <span className="text-[11px] text-ax-subtle">{sorted.length}</span>
+        <div className="flex items-center gap-1">
+          <span className="text-[11px] text-ax-subtle">{sorted.length}</span>
+          <MenuRenderer
+            align="end"
+            items={[
+              {
+                id: "recent",
+                label: "Newest first",
+                checked: sortMode === "recent",
+                onSelect: () => experience.settings.update({ conversationSort: "recent" }),
+              },
+              {
+                id: "oldest",
+                label: "Oldest first",
+                checked: sortMode === "oldest",
+                onSelect: () => experience.settings.update({ conversationSort: "oldest" }),
+              },
+              {
+                id: "title",
+                label: "Title A–Z",
+                checked: sortMode === "title",
+                onSelect: () => experience.settings.update({ conversationSort: "title" }),
+              },
+            ]}
+          >
+            <IconButton label="Sort chats" size="sm" className="text-ax-muted">
+              <ArrowUpDown className="size-3.5" />
+            </IconButton>
+          </MenuRenderer>
+        </div>
       </div>
 
       <ScrollArea className="ax-scrollbar mt-1 min-h-0 flex-1 px-2">

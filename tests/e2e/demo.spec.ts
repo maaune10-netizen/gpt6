@@ -259,3 +259,41 @@ test("long transcripts defer offscreen rendering", async ({ page }) => {
   await last.scrollIntoViewIfNeeded();
   await expect(last).toBeVisible();
 });
+
+test("sorts chats by title and persists the choice", async ({ page }) => {
+  await page.addInitScript(() => {
+    const conversation = (id: string, title: string, hoursAgo: number) => ({
+      id,
+      title,
+      createdAt: new Date(Date.now() - hoursAgo * 3_600_000).toISOString(),
+      updatedAt: new Date(Date.now() - hoursAgo * 3_600_000).toISOString(),
+      messages: [],
+      activeLeafId: null,
+    });
+    if (window.localStorage.getItem("ai-experience-demo:v1")) return;
+    window.localStorage.setItem(
+      "ai-experience-demo:v1",
+      JSON.stringify({
+        version: 1,
+        conversations: {
+          c_zebra: conversation("c_zebra", "Zebra", 1),
+          c_middle: conversation("c_middle", "Middle", 2),
+          c_alpha: conversation("c_alpha", "Alpha", 3),
+        },
+        conversationOrder: ["c_zebra", "c_middle", "c_alpha"],
+        projects: {},
+        projectOrder: [],
+        images: [],
+      }),
+    );
+  });
+  await page.goto("/");
+  const items = page.locator("aside ul li");
+  await expect(items.first()).toContainText("Zebra");
+  await page.getByRole("button", { name: "Sort chats" }).click();
+  await page.getByRole("menuitem", { name: "Title A–Z" }).click();
+  await expect(items.first()).toContainText("Alpha");
+  await expect(items.last()).toContainText("Zebra");
+  await page.reload();
+  await expect(page.locator("aside ul li").first()).toContainText("Alpha");
+});
