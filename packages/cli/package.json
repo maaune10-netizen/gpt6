@@ -1,0 +1,29 @@
+{
+  "name": "ai-experience",
+  "version": "0.1.0",
+  "description": "CLI for installing and composing AI Experience components.",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "ai-experience": "./dist/index.js"
+  },
+  "files": [
+    "dist",
+    "registry.json"
+  ],
+  "engines": {
+    "node": ">=20.11"
+  },
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint src",
+    "test": "vitest run --passWithNoTests"
+  },
+  "devDependencies": {
+    "tsup": "8.5.1",
+    "typescript": "5.9.3",
+    "vitest": "3.2.7",
+    "@types/node": "24.10.1"
+  }
+}

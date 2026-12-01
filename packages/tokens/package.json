@@ -1,0 +1,39 @@
+{
+  "name": "@ai-experience/tokens",
+  "version": "0.1.0",
+  "description": "Design tokens, theme definitions and Tailwind preset for the AI Experience library.",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": [
+    "*.css"
+  ],
+  "files": [
+    "dist",
+    "styles.css",
+    "tailwind-preset.cjs",
+    "tailwind-preset.d.ts"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./styles.css": "./styles.css",
+    "./tailwind-preset": {
+      "types": "./tailwind-preset.d.ts",
+      "require": "./tailwind-preset.cjs",
+      "default": "./tailwind-preset.cjs"
+    }
+  },
+  "scripts": {
+    "build": "tsup src/index.ts --format esm --dts --clean",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint src",
+    "test": "vitest run --passWithNoTests"
+  },
+  "devDependencies": {
+    "tsup": "8.5.1",
+    "typescript": "5.9.3",
+    "vitest": "3.2.7"
+  }
+}

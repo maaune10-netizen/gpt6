@@ -1,0 +1,98 @@
+import { expect, test } from "@playwright/test";
+
+test("new chat streams a response and updates the URL", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.getByRole("heading", { name: "What can I help with?" })).toBeVisible();
+  const composer = page.getByRole("textbox", { name: "Message composer" });
+  await composer.fill("Show me a table of the design layers");
+  await composer.press("Enter");
+  await expect(page.getByText("Here is a concise answer.")).toBeVisible();
+  await expect(page).toHaveURL(/\/c\/conv_/);
+  await expect(page.getByText("Tokens", { exact: true })).toBeVisible();
+});
+
+test("creates a project and restores it after reload", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "New project" }).click();
+  await page.getByLabel("Name").fill("Launch plan");
+  await page.getByLabel("Description").fill("Grouped launch work");
+  await page.getByRole("button", { name: "Create project" }).click();
+  await expect(page).toHaveURL(/\/projects\/proj_/);
+  await expect(page.getByRole("heading", { name: "Launch plan" })).toBeVisible();
+  await page.reload();
+  await expect(page.getByRole("heading", { name: "Launch plan" })).toBeVisible();
+  await page.getByRole("button", { name: "All projects" }).click();
+  await expect(
+    page.getByRole("main").getByRole("button", { name: "Launch plan", exact: true }),
+  ).toBeVisible();
+});
+
+test("switches theme and persists it", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: /You/ }).click();
+  await page.getByRole("menuitem", { name: "Settings", exact: true }).click();
+  await page.getByRole("button", { name: "Appearance" }).click();
+  await page.getByRole("radio", { name: "dark" }).check();
+  await expect(page.locator("html")).toHaveClass(/dark/);
+  await page.reload();
+  await expect(page.locator("html")).toHaveClass(/dark/);
+});
+
+test("search finds conversations", async ({ page }) => {
+  await page.goto("/");
+  const composer = page.getByRole("textbox", { name: "Message composer" });
+  await composer.fill("Quarterly roadmap planning notes");
+  await composer.press("Enter");
+  await expect(page.getByText("Here is a concise answer.")).toBeVisible();
+  await page.keyboard.press("Control+k");
+  await page.getByRole("textbox", { name: "Search chats" }).fill("roadmap");
+  await expect(page.getByRole("option").first()).toContainText("Quarterly roadmap");
+});
+
+test("tool selection runs a tool and feeds the result back", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "Add files and tools" }).click();
+  await page.getByRole("menuitem", { name: /Web search/ }).click();
+  await page.keyboard.press("Escape");
+  const composer = page.getByRole("textbox", { name: "Message composer" });
+  await composer.fill("Search the web for design tokens");
+  await composer.press("Enter");
+  await expect(page.getByText(/I ran/)).toBeVisible({ timeout: 20_000 });
+  await expect(page.getByText(/web_search/).first()).toBeVisible();
+  await expect(page.getByText(/tool result/i)).toBeVisible();
+});
+
+test("images page generates and deletes an image", async ({ page }) => {
+  await page.goto("/images");
+  await page
+    .getByPlaceholder("A cinematic photo of a lighthouse at dusk")
+    .fill("A calm ocean at sunrise");
+  await page.getByRole("button", { name: "Generate" }).click();
+  await expect(page.getByRole("img", { name: /A calm ocean at sunrise/ }).first()).toBeVisible({
+    timeout: 20_000,
+  });
+  await page.getByRole("button", { name: "Delete image" }).click();
+  await expect(page.getByText("No images yet")).toBeVisible();
+});
+
+test("share link opens a read-only conversation", async ({ page }) => {
+  await page.goto("/");
+  const composer = page.getByRole("textbox", { name: "Message composer" });
+  await composer.fill("Share this conversation");
+  await composer.press("Enter");
+  await expect(page.getByText("Here is a concise answer.")).toBeVisible();
+  await page.getByRole("button", { name: "Share conversation" }).click();
+  await expect(page.getByText("Share link copied", { exact: true })).toBeVisible();
+  const token = await page.evaluate(() => {
+    const shares = JSON.parse(
+      window.localStorage.getItem("ai-experience-demo:shares") ?? "{}",
+    ) as Record<string, unknown>;
+    return Object.keys(shares)[0];
+  });
+  expect(token).toBeTruthy();
+  await page.goto(`/share/${token}`);
+  await expect(page.getByText("Shared · read-only")).toBeVisible();
+  await expect(
+    page.getByRole("log", { name: "Shared conversation" }).getByText("Share this conversation"),
+  ).toBeVisible();
+});

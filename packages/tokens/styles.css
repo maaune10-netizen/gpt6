@@ -1,0 +1,172 @@
+/**
+ * AI Experience — token stylesheet.
+ *
+ * Pure CSS custom properties. Imported by `@ai-experience/react/styles.css`.
+ */
+
+@layer base {
+  :root,
+  .light {
+    color-scheme: light;
+    --ax-bg: #ffffff;
+    --ax-bg-elevated: #ffffff;
+    --ax-surface: #f9f9f9;
+    --ax-surface-hover: #ececec;
+    --ax-surface-active: #e3e3e3;
+    --ax-fg: #0d0d0d;
+    --ax-fg-muted: #5d5d5d;
+    --ax-fg-subtle: #6b6b6b;
+    --ax-border: #e5e5e5;
+    --ax-border-strong: #cdcdcd;
+    --ax-accent: #0d0d0d;
+    --ax-accent-hover: #2f2f2f;
+    --ax-accent-fg: #ffffff;
+    --ax-user-bubble: #f4f4f4;
+    --ax-composer-bg: #ffffff;
+    --ax-link: #0b57d0;
+    --ax-danger: #d92d20;
+    --ax-danger-fg: #ffffff;
+    --ax-success: #12805c;
+    --ax-warning: #b45309;
+    --ax-focus: #0d6efd;
+
+    --ax-radius-sm: 6px;
+    --ax-radius-md: 10px;
+    --ax-radius-lg: 14px;
+    --ax-radius-xl: 18px;
+    --ax-radius-2xl: 24px;
+    --ax-radius-3xl: 28px;
+
+    --ax-shadow-popover: 0 4px 16px rgb(0 0 0 / 0.1), 0 0 0 1px rgb(0 0 0 / 0.04);
+    --ax-shadow-dialog: 0 16px 48px rgb(0 0 0 / 0.18), 0 0 0 1px rgb(0 0 0 / 0.05);
+    --ax-shadow-composer: 0 2px 12px rgb(0 0 0 / 0.06);
+
+    --ax-font-sans:
+      ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, "Apple Color Emoji",
+      Arial, sans-serif, "Segoe UI Emoji";
+    --ax-font-mono:
+      ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+
+    --ax-duration-fast: 120ms;
+    --ax-duration-base: 180ms;
+    --ax-duration-slow: 260ms;
+    --ax-ease-standard: cubic-bezier(0.2, 0, 0, 1);
+    --ax-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+    --ax-z-sticky: 1100;
+    --ax-z-overlay: 1200;
+    --ax-z-modal: 1300;
+    --ax-z-popover: 1400;
+    --ax-z-toast: 1500;
+    --ax-z-tooltip: 1600;
+
+    --ax-sidebar-width: 260px;
+    --ax-content-width: 768px;
+  }
+
+  .dark {
+    color-scheme: dark;
+    --ax-bg: #212121;
+    --ax-bg-elevated: #2f2f2f;
+    --ax-surface: #171717;
+    --ax-surface-hover: #2f2f2f;
+    --ax-surface-active: #3a3a3a;
+    --ax-fg: #ececec;
+    --ax-fg-muted: #afafaf;
+    --ax-fg-subtle: #a3a3a3;
+    --ax-border: rgba(255, 255, 255, 0.15);
+    --ax-border-strong: rgba(255, 255, 255, 0.28);
+    --ax-accent: #ffffff;
+    --ax-accent-hover: #e3e3e3;
+    --ax-accent-fg: #0d0d0d;
+    --ax-user-bubble: #303030;
+    --ax-composer-bg: #303030;
+    --ax-link: #7ab8ff;
+    --ax-danger: #ff6b6b;
+    --ax-danger-fg: #1a1a1a;
+    --ax-success: #4ade80;
+    --ax-warning: #fbbf24;
+    --ax-focus: #7ab8ff;
+    --ax-shadow-popover: 0 4px 16px rgb(0 0 0 / 0.45), 0 0 0 1px rgb(255 255 255 / 0.06);
+    --ax-shadow-dialog: 0 16px 48px rgb(0 0 0 / 0.55), 0 0 0 1px rgb(255 255 255 / 0.06);
+    --ax-shadow-composer: 0 2px 12px rgb(0 0 0 / 0.35);
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--ax-bg);
+    color: var(--ax-fg);
+    font-family: var(--ax-font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ax-focus);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background: color-mix(in srgb, var(--ax-focus) 25%, transparent);
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--ax-border-strong) transparent;
+  }
+}
+
+@layer utilities {
+  .ax-scrollbar {
+    scrollbar-width: thin;
+    scrollbar-color: var(--ax-border-strong) transparent;
+  }
+  .ax-scrollbar::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  .ax-scrollbar::-webkit-scrollbar-thumb {
+    background: var(--ax-border-strong);
+    border-radius: 9999px;
+    border: 3px solid transparent;
+    background-clip: content-box;
+  }
+  .ax-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .ax-visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+  .ax-no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .ax-no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .ax-fade-bottom {
+    mask-image: linear-gradient(to bottom, black calc(100% - 32px), transparent);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

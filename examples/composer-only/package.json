@@ -1,0 +1,28 @@
+{
+  "name": "@ai-experience/example-composer",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --port 3499",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --port 3499",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint src",
+    "test": "vitest run --passWithNoTests"
+  },
+  "dependencies": {
+    "@ai-experience/core": "workspace:*",
+    "@ai-experience/react": "workspace:*",
+    "@ai-experience/tokens": "workspace:*",
+    "react": "19.1.10",
+    "react-dom": "19.1.10"
+  },
+  "devDependencies": {
+    "@types/react": "19.1.10",
+    "@types/react-dom": "19.1.7",
+    "@vitejs/plugin-react": "5.0.4",
+    "typescript": "5.9.3",
+    "vite": "7.1.12"
+  }
+}

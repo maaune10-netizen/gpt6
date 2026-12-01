@@ -1,0 +1,33 @@
+import { defineConfig } from "tsup";
+
+export default defineConfig({
+  entry: {
+    index: "src/index.ts",
+    provider: "src/provider.tsx",
+    hooks: "src/hooks.ts",
+    composer: "src/composer/composer.tsx",
+    chat: "src/chat/chat-view.tsx",
+    message: "src/chat/message.tsx",
+    "rich-content": "src/rich/renderer.tsx",
+    markdown: "src/rich/markdown.tsx",
+    menus: "src/menus/menu-renderer.tsx",
+    menu_definitions: "src/menus/definitions.ts",
+    shell: "src/shell/app-shell.tsx",
+    sidebar: "src/shell/sidebar.tsx",
+    projects: "src/projects/projects-page.tsx",
+    "project-dialog": "src/projects/new-project-dialog.tsx",
+    images: "src/images/images-page.tsx",
+    apps: "src/apps/apps-page.tsx",
+    settings: "src/settings/settings-page.tsx",
+    search: "src/search/search-dialog.tsx",
+    voice: "src/voice/voice-panel.tsx",
+    routes: "src/routes.ts",
+  },
+  format: ["esm"],
+  dts: true,
+  clean: true,
+  sourcemap: true,
+  external: ["react", "react-dom"],
+  treeshake: true,
+  splitting: true,
+});

@@ -1,0 +1,171 @@
+@import "../../tokens/styles.css";
+@import "katex/dist/katex.min.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  .ax-root {
+    font-family: var(--ax-font-sans);
+  }
+  .ax-root *,
+  .ax-root *::before,
+  .ax-root *::after {
+    border-color: var(--ax-border);
+  }
+}
+
+@layer components {
+  .ax-prose > *:first-child {
+    margin-top: 0;
+  }
+  .ax-prose > *:last-child {
+    margin-bottom: 0;
+  }
+  .ax-prose p {
+    margin-block: 0.75rem;
+  }
+  .ax-prose h1,
+  .ax-prose h2,
+  .ax-prose h3,
+  .ax-prose h4 {
+    margin-block: 1.25rem 0.5rem;
+    font-weight: 600;
+    line-height: 1.35;
+  }
+  .ax-prose h1 {
+    font-size: 1.5rem;
+  }
+  .ax-prose h2 {
+    font-size: 1.3rem;
+  }
+  .ax-prose h3 {
+    font-size: 1.1rem;
+  }
+  .ax-prose h4 {
+    font-size: 1rem;
+  }
+  .ax-prose ul,
+  .ax-prose ol {
+    margin-block: 0.75rem;
+    padding-inline-start: 1.5rem;
+  }
+  .ax-prose ul {
+    list-style: disc;
+  }
+  .ax-prose ol {
+    list-style: decimal;
+  }
+  .ax-prose li {
+    margin-block: 0.25rem;
+  }
+  .ax-prose li > ul,
+  .ax-prose li > ol {
+    margin-block: 0.25rem;
+  }
+  .ax-prose blockquote {
+    margin-block: 0.9rem;
+    border-inline-start: 3px solid var(--ax-border-strong);
+    padding-inline-start: 0.9rem;
+    color: var(--ax-fg-muted);
+  }
+  .ax-prose strong {
+    font-weight: 600;
+  }
+  .ax-prose hr {
+    border-color: var(--ax-border);
+  }
+  .ax-prose .katex-display {
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding-block: 0.25rem;
+  }
+}
+
+/* Highlight.js tokens (theme-aware, no external stylesheet). */
+.hljs-comment,
+.hljs-quote {
+  color: #8b949e;
+  font-style: italic;
+}
+.hljs-keyword,
+.hljs-selector-tag,
+.hljs-literal,
+.hljs-type {
+  color: #ff7b72;
+}
+.hljs-string,
+.hljs-attr,
+.hljs-template-tag,
+.hljs-addition {
+  color: #a5d6ff;
+}
+.hljs-number,
+.hljs-symbol,
+.hljs-bullet {
+  color: #79c0ff;
+}
+.hljs-title,
+.hljs-section,
+.hljs-name,
+.hljs-function {
+  color: #d2a8ff;
+}
+.hljs-built_in,
+.hljs-class .hljs-title {
+  color: #ffa657;
+}
+.hljs-variable,
+.hljs-template-variable,
+.hljs-params {
+  color: #e6edf3;
+}
+.hljs-deletion {
+  color: #ffa198;
+}
+.hljs-emphasis {
+  font-style: italic;
+}
+.hljs-strong {
+  font-weight: 600;
+}
+
+.ax-caret {
+  display: inline-block;
+  width: 0.55ch;
+  height: 1.05em;
+  margin-inline-start: 2px;
+  transform: translateY(2px);
+  background: var(--ax-fg);
+  animation: ax-blink 1s steps(2, start) infinite;
+}
+
+.ax-root.ax-reduce-motion *,
+.ax-root.ax-reduce-motion *::before,
+.ax-root.ax-reduce-motion *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
+.ax-root.ax-text-sm .ax-prose {
+  font-size: 14px;
+  line-height: 1.65;
+}
+.ax-root.ax-text-lg .ax-prose {
+  font-size: 17px;
+  line-height: 1.8;
+}
+
+.ax-root.ax-contrast {
+  --ax-border: color-mix(in srgb, var(--ax-fg) 32%, transparent);
+  --ax-border-strong: color-mix(in srgb, var(--ax-fg) 55%, transparent);
+}
+
+@media (max-width: 640px) {
+  .ax-prose {
+    font-size: 16px;
+  }
+}
