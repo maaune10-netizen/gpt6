@@ -200,9 +200,8 @@ export class Experience {
     }, 250);
   }
 
-  save = async (): Promise<void> => {
-    const persistence = this.providers.persistence;
-    if (!persistence) return;
+  /** Complete persisted snapshot, also used by data export. */
+  exportData = (): PersistedState => {
     const { conversations, order } = this.chat.getState();
     const { projects, order: projectOrder } = this.projects.getState();
     const { generations, order: imageOrder } = this.images.getState();
@@ -221,7 +220,13 @@ export class Experience {
         .filter((image): image is NonNullable<typeof image> => Boolean(image)),
       savedAt: new Date().toISOString(),
     };
-    await persistence.save(state);
+    return state;
+  };
+
+  save = async (): Promise<void> => {
+    const persistence = this.providers.persistence;
+    if (!persistence) return;
+    await persistence.save(this.exportData());
   };
 
   flush = (): void => {

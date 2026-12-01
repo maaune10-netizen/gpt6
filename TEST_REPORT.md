@@ -54,7 +54,7 @@ pnpm build       # 9 tasks successful
 pnpm test:e2e
 ```
 
-**24 passed (~42 s)** across five projects:
+**25 passed (~46 s)** across five projects:
 
 | Project | Test | Verified |
 | --- | --- | --- |
@@ -70,6 +70,7 @@ pnpm test:e2e
 | responsive | Arabic RTL + reload | Language select, `dir=rtl`, persistence, no overflow |
 | demo | memory add / persist / forget | Provider-backed list, reload, delete |
 | demo | second tab + cross-tab archive | Same-context page sees history; storage event removes archived chat |
+| demo | security export + subscription | Data export download, session panel, disabled upgrade (no fake billing) |
 | docs | primitives playground | Dialog focus/escape, toast, RTL preview, live controls |
 | docs | pages render | Overview, composer page, rich content page |
 | docs | live composer streams | Engine + deterministic provider inside docs |

@@ -80,4 +80,4 @@ All components are React 19 client components. Import paths use the published su
 
 - Core engines and protocols: 34 Vitest tests (`packages/core/test`).
 - Components: 9 Testing Library tests covering composer submit/stop/disabled, message markdown/copy/error/branches, rich block rendering, menu actions.
-- End-to-end: 24 Playwright tests covering chat, projects persistence, theme persistence, search, tools, images, sharing, archive restore, memory, cross-tab, docs playground, mobile, six responsive widths, RTL and axe checks.
+- End-to-end: 25 Playwright tests covering chat, projects persistence, theme persistence, search, tools, images, sharing, archive restore, memory, cross-tab, data export, docs playground, mobile, six responsive widths, RTL and axe checks.

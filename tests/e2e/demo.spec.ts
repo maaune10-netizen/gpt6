@@ -147,3 +147,17 @@ test("second tab sees conversations and cross-tab archive updates", async ({ pag
   await second.reload();
   await expect(second.getByRole("button", { name: "Cross tab chat", exact: true })).toHaveCount(0);
 });
+
+test("security exports data and subscription never fakes billing", async ({ page }) => {
+  await page.goto("/settings/security");
+  await expect(page.getByRole("heading", { name: "Security" })).toBeVisible();
+  await expect(page.getByText("Current session")).toBeVisible();
+  const downloadPromise = page.waitForEvent("download");
+  await page.getByRole("button", { name: "Export" }).click();
+  const download = await downloadPromise;
+  expect(download.suggestedFilename()).toBe("ai-experience-data.json");
+
+  await page.goto("/settings/subscription");
+  await expect(page.getByRole("heading", { name: "Subscription" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Upgrade" })).toBeDisabled();
+});

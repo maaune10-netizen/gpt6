@@ -6,6 +6,8 @@ import {
   Bell,
   ChevronRight,
   CircleUser,
+  CreditCard,
+  Download,
   Database,
   Eraser,
   Info,
@@ -16,6 +18,7 @@ import {
   Palette,
   Settings2,
   Shield,
+  Monitor,
   Sparkles,
   Trash2,
 } from "lucide-react";
@@ -43,6 +46,8 @@ const SECTIONS = [
   { id: "personalization", label: "Personalization", icon: Sparkles },
   { id: "data", label: "Data controls", icon: Database },
   { id: "voice", label: "Voice", icon: Mic },
+  { id: "security", label: "Security", icon: Shield },
+  { id: "subscription", label: "Subscription", icon: CreditCard },
   { id: "notifications", label: "Notifications", icon: Bell },
   { id: "account", label: "Account", icon: CircleUser },
   { id: "shortcuts", label: "Keyboard", icon: Keyboard },
@@ -64,7 +69,33 @@ export function SettingsPage({ section = "general" }: SettingsPageProps) {
   const { toast } = useToast();
   const [confirmDeleteAll, setConfirmDeleteAll] = React.useState(false);
   const [memoryDraft, setMemoryDraft] = React.useState("");
+  const [session, setSession] = React.useState<{
+    browser: string;
+    language: string;
+    timezone: string;
+  } | null>(null);
   const active = (SECTIONS.find((item) => item.id === section)?.id ?? "general") as SectionId;
+
+  React.useEffect(() => {
+    setSession({
+      browser: navigator.userAgent,
+      language: navigator.language,
+      timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
+    });
+  }, []);
+
+  const exportData = () => {
+    const blob = new Blob([JSON.stringify(experience.exportData(), null, 2)], {
+      type: "application/json",
+    });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "ai-experience-data.json";
+    link.click();
+    URL.revokeObjectURL(url);
+    toast({ title: "Data exported", description: "ai-experience-data.json", variant: "success" });
+  };
 
   const archived = chat.order
     .map((id) => chat.conversations[id])
@@ -350,6 +381,97 @@ export function SettingsPage({ section = "general" }: SettingsPageProps) {
                   </p>
                 )}
               </div>
+            </Section>
+          ) : null}
+
+          {active === "security" ? (
+            <Section title="Security" description="Session and local data controls.">
+              <div className="rounded-xl border border-ax-border p-3">
+                <p className="flex items-center gap-1.5 text-ax-base font-medium">
+                  <Monitor className="size-4 text-ax-muted" /> Current session
+                </p>
+                <dl className="mt-2 space-y-1 text-ax-sm text-ax-muted">
+                  <div className="flex gap-2">
+                    <dt className="w-24 shrink-0">Browser</dt>
+                    <dd className="min-w-0 truncate">{session?.browser ?? "Detecting…"}</dd>
+                  </div>
+                  <div className="flex gap-2">
+                    <dt className="w-24 shrink-0">Language</dt>
+                    <dd>{session?.language ?? "—"}</dd>
+                  </div>
+                  <div className="flex gap-2">
+                    <dt className="w-24 shrink-0">Timezone</dt>
+                    <dd>{session?.timezone ?? "—"}</dd>
+                  </div>
+                </dl>
+              </div>
+              <Row
+                label="Export data"
+                description="Download conversations, projects, settings and memories as JSON."
+              >
+                <Button variant="secondary" onClick={exportData}>
+                  <Download className="size-4" /> Export
+                </Button>
+              </Row>
+              <Row
+                label="Clear local data"
+                description="Removes the locally persisted snapshot on the next reload."
+              >
+                <Button
+                  variant="secondary"
+                  onClick={() => {
+                    void experience.providers.persistence?.clear?.();
+                    toast({ title: "Local data cleared on next reload" });
+                  }}
+                >
+                  <Eraser className="size-4" /> Clear
+                </Button>
+              </Row>
+              <Row
+                label="Sign out"
+                description="Delegated to the configured AuthenticationProvider."
+              >
+                <Button
+                  variant="secondary"
+                  onClick={() => {
+                    void experience.providers.auth?.signOut();
+                    toast({ title: "Signed out" });
+                  }}
+                >
+                  <LogOut className="size-4" /> Sign out
+                </Button>
+              </Row>
+              <p className="text-ax-sm text-ax-muted">
+                Server-side authorization, session revocation and multi-user isolation belong to the
+                backend that implements the provider contracts; this client never enforces them by
+                itself.
+              </p>
+            </Section>
+          ) : null}
+
+          {active === "subscription" ? (
+            <Section
+              title="Subscription"
+              description="Plan information supplied by the host application."
+            >
+              <Row label="Current plan" description="Read from the authenticated profile.">
+                <Badge variant="outline" className="capitalize">
+                  {profile.profile.plan}
+                </Badge>
+              </Row>
+              <Row label="Upgrade" description="Billing is not implemented in this library.">
+                <Button
+                  variant="secondary"
+                  disabled
+                  title="Billing must be implemented by the host application"
+                >
+                  <CreditCard className="size-4" /> Upgrade
+                </Button>
+              </Row>
+              <p className="text-ax-sm text-ax-muted">
+                No checkout is simulated. A host app can replace this section with its billing flow
+                and keep the same settings surface.
+              </p>
             </Section>
           ) : null}
 

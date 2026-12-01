@@ -28,7 +28,7 @@ Status meanings: **PASS** = implemented, exercised by automated tests in this re
 | F-8.16 | Search system | PASS | Local ranking provider (title > content, snippets, archived filter), ⌘K dialog, keyboard navigation, provider interface |
 | F-8.17 | Files & attachments | PARTIAL | Upload with progress, size validation, previews, remove, storage provider, project files. No upload cancel/resume UI |
 | F-8.18 | Conversation management | PARTIAL | Rename, delete (confirm), archive/restore page, pin, share/revoke (local provider), read-only `/share/:token` view, move to project, delete-all confirmation; no drag reorder |
-| F-8.19 | Account & settings | PASS | General, appearance, personalization, data controls, voice, notifications, account, shortcuts, about; controls mutate engines and persist |
+| F-8.19 | Account & settings | PASS | General, appearance, personalization (incl. memory), data controls, voice, notifications, security (session + JSON export), subscription (no fake billing), account, shortcuts, about; controls mutate engines and persist |
 | F-8.19a | Settings affect behaviour | PASS | Theme, language/direction, font size, reduced motion, contrast, custom instructions, notification flags, voice flag, data controls |
 | F-8.20 | Extended features | DEFERRED | Command palette via search; no custom GPTs, agents, tasks, automations, temporary-chat toggle, onboarding tour, upgrade flows |
 | F-CLI | CLI & registry | PASS | `init/add/list/doctor`, local tarball mode, clean-project build; see CLI_GUIDE |

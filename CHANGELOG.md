@@ -20,12 +20,13 @@ Initial unreleased build.
 - `validate:exports` package export checker (40 exports).
 - Provider-backed memory: settings list/add/remove, injection into the system prompt when enabled.
 - Primitives playground page (buttons, inputs, feedback, overlays, states, RTL preview).
+- Security & subscription settings: session panel, JSON data export, and a disabled upgrade with no fake billing.
 - Demo server proxy route for OpenAI-compatible providers (keys stay server-side).
 
 ### Verified
 
 - 52 unit/component tests (core 34, adapters 9, react 9).
-- 24 Playwright tests: functional, persistence, tools, images, sharing, archive restore, memory, cross-tab, docs, mobile, six widths, RTL, two axe scans.
+- 25 Playwright tests: functional, persistence, tools, images, sharing, archive restore, memory, cross-tab, docs, mobile, six widths, RTL, two axe scans.
 - Clean external project: CLI init/add, standalone and full imports, typecheck, Vite build, preview smoke.
 - Lint, typecheck and production builds for all 14 workspace tasks.
 
