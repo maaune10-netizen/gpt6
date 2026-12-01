@@ -41,5 +41,5 @@ Honest inventory of what is missing, limited, or unverified. Nothing here is sil
 26. Packages are **not published** to npm (explicitly out of scope). The CLI defaults to `^0.1.0` registry specs; local tarball mode is required until publishing.
 27. The CLI writes example files; it does not rewrite user components or perform codemods.
 28. Documentation is a Next.js app; no versioned docs site or search index.
-29. No Storybook (playground substitutes).
+29. No Storybook (playground substitutes). The playground documents selected components in depth; it does not yet render every variant/state of all 30 primitives or expose a props explorer.
 30. Full-experience bundle is ~400 KB gzip because of markdown/KaTeX/highlighting; consumers can use subpaths or lazy-load systems. No library-level code splitting is imposed.
