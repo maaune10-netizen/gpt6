@@ -28,19 +28,7 @@ jobs:
       - run: pnpm test
       - run: pnpm validate:exports
       - run: pnpm build
-      - name: Install Playwright Chromium
-        shell: bash
-        run: |
-          for attempt in 1 2 3; do
-            if pnpm exec playwright install --with-deps chromium; then
-              exit 0
-            fi
-            echo "Playwright dependency install failed (attempt $attempt); retrying"
-            sudo apt-get update || true
-            sleep 15
-          done
-          echo "Falling back to browser-only install after apt mirror failures"
-          pnpm exec playwright install chromium
+      - run: pnpm exec playwright install chromium
       - run: pnpm test:e2e
       - if: always()
         uses: actions/upload-artifact@v4
