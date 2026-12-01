@@ -64,7 +64,7 @@ test("search finds conversations", async ({ page }) => {
   await composer.press("Enter");
   await expect(page.getByText("Here is a concise answer.")).toBeVisible();
   await page.keyboard.press("Control+k");
-  await page.getByRole("textbox", { name: "Search chats" }).fill("roadmap");
+  await page.getByRole("textbox", { name: "Search chats and commands" }).fill("roadmap");
   await expect(page.getByRole("option").first()).toContainText("Quarterly roadmap");
 });
 
@@ -327,4 +327,13 @@ test("app options menu opens details without faking a connection", async ({ page
   await expect(dialog).toContainText("repo:read");
   await page.keyboard.press("Escape");
   await expect(page.getByText("Requires an ApplicationsProvider.").first()).toBeVisible();
+});
+
+test("command palette opens a temporary chat", async ({ page }) => {
+  await page.goto("/");
+  await page.keyboard.press("Control+k");
+  await expect(page.getByRole("option", { name: /Temporary chat/ })).toBeVisible();
+  await page.getByRole("option", { name: /Temporary chat/ }).click();
+  await expect(page.getByText("Temporary", { exact: true })).toBeVisible();
+  await expect(page).toHaveURL(/\/c\/conv_/);
 });
