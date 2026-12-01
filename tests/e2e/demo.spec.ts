@@ -25,6 +25,16 @@ test("creates a project and restores it after reload", async ({ page }) => {
     buffer: Buffer.from("project brief"),
   });
   await expect(page.getByText("brief.txt")).toBeVisible();
+  await expect
+    .poll(() =>
+      page.evaluate(() => {
+        const stored = JSON.parse(window.localStorage.getItem("ai-experience-demo:v1") ?? "{}") as {
+          projects?: Record<string, { files?: { content?: string }[] }>;
+        };
+        return stored.projects ? Object.values(stored.projects)[0]?.files?.[0]?.content : undefined;
+      }),
+    )
+    .toBe("project brief");
   await page.getByRole("button", { name: "File options for brief.txt" }).click();
   await page.getByRole("menuitem", { name: "Remove from project" }).click();
   await expect(page.getByText("No files yet")).toBeVisible();

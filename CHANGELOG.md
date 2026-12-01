@@ -31,10 +31,11 @@ Initial unreleased build.
 - Offscreen transcript rows use `content-visibility: auto`; an automated 800-message conversation verifies deferred rendering and scroll reach.
 - Chat sorting: Newest, Oldest and Title A–Z from the sidebar, stored in settings and applied across reloads.
 - Three-dot menus for apps (details, docs, copy id) and project files (open, download, copy name, remove).
+- Project text/markdown/JSON files are read on upload (8,000-char cap) and injected as `<file>` excerpts into the chat system prompt.
 
 ### Verified
 
-- 59 unit/component tests (core 35, adapters 11, react 13).
+- 60 unit/component tests (core 36, adapters 11, react 13).
 - 32 Playwright tests: functional, persistence, tools, images with references/menu, sharing, archive restore, memory, cross-tab, docs, button contrast in both themes, drawer/segmented controls, mobile, six widths, RTL, two axe scans.
 - Clean external project: CLI init/add, standalone and full imports, typecheck, Vite build, preview smoke.
 - Lint, typecheck and production builds for all 14 workspace tasks.

@@ -5,6 +5,8 @@ import type { ModelDefinition, ToolDefinition } from "../src/types";
 import type { LLMProvider } from "../src/providers";
 import { createTestProvider, textEvents } from "../src/testing/providers";
 import { visibleMessages } from "../src/chat/branches";
+import { buildContextMessages } from "../src/chat/context";
+import type { Conversation, Project } from "../src/types";
 
 const models = new Registry<ModelDefinition>([{ id: "test-model", name: "Test model" }]);
 
@@ -177,5 +179,50 @@ describe("ChatEngine", () => {
     chat.removeConversation(id);
     expect(chat.getState().conversations[id]).toBeUndefined();
     expect(chat.getState().order).not.toContain(id);
+  });
+});
+
+describe("project context", () => {
+  it("includes extracted project-file text in the system prompt", () => {
+    const conversation = {
+      id: "conv_1",
+      title: "Plan",
+      createdAt: "2026-01-01T00:00:00.000Z",
+      updatedAt: "2026-01-01T00:00:00.000Z",
+      messages: [
+        {
+          id: "msg_1",
+          conversationId: "conv_1",
+          role: "user",
+          content: "Summarize the brief",
+          status: "complete",
+          createdAt: "2026-01-01T00:00:00.000Z",
+          updatedAt: "2026-01-01T00:00:00.000Z",
+        },
+      ],
+      activeLeafId: "msg_1",
+    } as Conversation;
+    const project = {
+      id: "proj_1",
+      name: "Launch",
+      createdAt: "2026-01-01T00:00:00.000Z",
+      updatedAt: "2026-01-01T00:00:00.000Z",
+      instructions: "Be concise",
+      files: [
+        {
+          id: "file_1",
+          name: "brief.txt",
+          mimeType: "text/plain",
+          size: 21,
+          content: "Ship the beta on Friday",
+          createdAt: "2026-01-01T00:00:00.000Z",
+        },
+      ],
+    } as Project;
+    const messages = buildContextMessages({ conversation, project });
+    expect(messages[0]?.role).toBe("system");
+    expect(messages[0]?.content).toContain("Be concise");
+    expect(messages[0]?.content).toContain('<file name="brief.txt">');
+    expect(messages[0]?.content).toContain("Ship the beta on Friday");
   });
 });

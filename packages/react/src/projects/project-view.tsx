@@ -64,12 +64,18 @@ export function ProjectView({ projectId }: ProjectViewProps) {
     for (const file of files) {
       try {
         const stored = storage ? await storage.upload(file) : null;
+        const textLike =
+          file.type.startsWith("text/") ||
+          ["application/json", "application/xml", "application/csv"].includes(file.type) ||
+          /\.(md|txt|csv|json|xml)$/i.test(file.name);
+        const content = textLike ? (await file.text()).slice(0, 8_000) : undefined;
         experience.projects.addFile(project.id, {
           name: file.name,
           mimeType: file.type || "application/octet-stream",
           size: file.size,
           storageKey: stored?.key,
           url: stored?.url,
+          content,
         });
       } catch (error) {
         toast({

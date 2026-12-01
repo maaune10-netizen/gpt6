@@ -113,6 +113,8 @@ export interface ProjectFile {
   size: number;
   url?: string;
   storageKey?: string;
+  /** Extracted text for text-like reference files, capped by the UI. */
+  content?: string;
   createdAt: IsoDate;
 }
 

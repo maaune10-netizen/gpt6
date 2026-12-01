@@ -68,6 +68,14 @@ export function buildContextMessages(options: ContextOptions): LLMMessage[] {
     systemParts.push(
       `Project files available:\n${project.files.map((f) => `- ${f.name} (${f.mimeType})`).join("\n")}`,
     );
+    const excerpts = project.files.filter((file) => file.content?.trim());
+    if (excerpts.length) {
+      systemParts.push(
+        `Project file excerpts:\n${excerpts
+          .map((file) => `<file name="${file.name}">\n${file.content}\n</file>`)
+          .join("\n")}`,
+      );
+    }
   }
 
   const activeTools = (tools?.list() ?? []).filter(

@@ -10,10 +10,10 @@ pnpm test   # turbo: vitest in core, adapters, react, plus no-test packages
 
 | Suite | Files | Tests | Result |
 | --- | --- | --- | --- |
-| `@ai-experience/core` | 5 | 35 | PASS |
+| `@ai-experience/core` | 5 | 36 | PASS |
 | `@ai-experience/adapters` | 1 | 11 | PASS |
 | `@ai-experience/react` (jsdom) | 1 | 13 | PASS |
-| **Total** | **7** | **59** | **PASS** |
+| **Total** | **7** | **60** | **PASS** |
 
 Coverage by behaviour (not line coverage):
 
@@ -82,6 +82,7 @@ pnpm test:e2e
 | demo | 800-message transcript | `content-visibility: auto`, 400 rendered user rows, scrolls to message 799 |
 | demo | chat sorting | Newest → title order, persisted across reload |
 | demo | app options menu | Details dialog + permissions; no fake connection state |
+| demo | project file text extraction | Uploaded text persisted as `content` for prompt excerpts |
 | a11y | welcome axe scan | Zero serious/critical WCAG 2 A/AA violations |
 | a11y | conversation + settings axe scan | Zero serious/critical violations |
 | mobile | sheet navigation + send | Pixel 7 viewport, sheet open/close, message send, transcript |

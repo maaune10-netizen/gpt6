@@ -27,7 +27,7 @@ Honest inventory of what is missing, limited, or unverified. Nothing here is sil
 
 16. **Rich content:** Mermaid renders as source (no runtime), no maps, no editable document/canvas, no image carousel virtualization. Custom blocks require a renderer or show a labelled fallback.
 17. **Apps/tools:** tool picker shows “Requires host integration” for tools without an executor; only `web_search` and `image_generation` have demo executors.
-18. **Project sharing** shows a not-configured toast; project files are referenced by name in context, not parsed or embedded.
+18. **Project sharing** shows a not-configured toast; project files include UTF-8 text excerpts (up to 8,000 chars) in context, but binary/PDF parsing is not implemented.
 19. **i18n:** direction and Arabic demo strings exist; there is no complete translation catalogue for all UI strings.
 20. **Settings persistence of sidebar state:** collapse state is session-local.
 21. **No drag reorder** for chats or projects.
