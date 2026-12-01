@@ -32,6 +32,24 @@ describe("ChatEngine", () => {
     expect(persist).toHaveBeenCalled();
   });
 
+  it("keeps temporary conversations out of history and persistence", async () => {
+    const persist = vi.fn();
+    const chat = engine(createTestProvider({ scripts: [{ events: textEvents("ephemeral") }] }), {
+      persist,
+    });
+    const temporary = chat.createConversation({ temporary: true });
+    await chat.send({ text: "secret", conversationId: temporary.id, temporary: true });
+    expect(chat.getState().order).not.toContain(temporary.id);
+    chat.flush();
+    const snapshot = persist.mock.calls.at(-1)?.[0] as {
+      conversations: Record<string, unknown>;
+      order: string[];
+    };
+    expect(snapshot.conversations[temporary.id]).toBeUndefined();
+    expect(snapshot.order).not.toContain(temporary.id);
+    expect(chat.getState().conversations[temporary.id]?.messages).toHaveLength(2);
+  });
+
   it("keeps partial content when stopped", async () => {
     const provider = createTestProvider({
       delayMs: 8,

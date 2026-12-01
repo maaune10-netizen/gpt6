@@ -205,10 +205,13 @@ export class Experience {
     const { conversations, order } = this.chat.getState();
     const { projects, order: projectOrder } = this.projects.getState();
     const { generations, order: imageOrder } = this.images.getState();
+    const permanentOrder = order.filter((id) => !conversations[id]?.temporary);
     const state: PersistedState = {
       version: PERSISTENCE_VERSION,
-      conversations,
-      conversationOrder: order,
+      conversations: Object.fromEntries(
+        Object.entries(conversations).filter(([, conversation]) => !conversation.temporary),
+      ),
+      conversationOrder: permanentOrder,
       projects,
       projectOrder,
       settings: this.settings.getState(),

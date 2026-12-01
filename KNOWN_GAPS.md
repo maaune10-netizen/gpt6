@@ -17,8 +17,8 @@ Honest inventory of what is missing, limited, or unverified. Nothing here is sil
 8. **Sharing is local-only.** The demo's `ShareProvider` writes tokens to `localStorage`; links work only in the same browser and are labelled as such. No public backend.
 9. **App OAuth not implemented.** `ApplicationsProvider` is an interface. Connect is disabled without it and never faked. Permissions are displayed, not enforced.
 10. **Realtime voice** needs a provider; only browser dictation/TTS are wired. The orb shows states, but no audio session was tested with a realtime provider.
-11. **Image editing/inpainting** and reference-image uploads are not implemented; generation, gallery, regenerate, download and delete are.
-12. **Storage cancel/resume** is not exposed in the composer UI (progress, retry-by-remove and error states are).
+11. **Image editing/inpainting** is not implemented; reference-image uploads, generation, gallery, regenerate, download and delete are.
+12. **Storage resume-after-reload** is not implemented; the composer exposes progress, cancel (AbortSignal), retry, previews and removal.
 13. **Memory** has a provider contract, demo adapter, settings UI and conditional prompt injection, but no automatic extraction from conversations; memories are added manually.
 14. **Notifications** are in-app toasts only; no push/email.
 15. **Authentication** is a guest profile; `signOut` is wired, no login UI.
@@ -31,7 +31,7 @@ Honest inventory of what is missing, limited, or unverified. Nothing here is sil
 19. **i18n:** direction and Arabic demo strings exist; there is no complete translation catalogue for all UI strings.
 20. **Settings persistence of sidebar state:** collapse state is session-local.
 21. **No drag reorder** for chats or projects.
-22. **No onboarding, upgrade, custom GPTs, tasks, automations, temporary-chat toggle, agents runtime.**
+22. **No onboarding, upgrade, custom GPTs, tasks, automations, agents runtime.** Temporary chats are implemented and excluded from history/persistence.
 23. **Search** is local by default; no project-content search beyond conversation text and titles.
 
 ## Packaging and docs

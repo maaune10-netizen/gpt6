@@ -10,6 +10,7 @@ import {
   Sun,
   UserRound,
   CircleHelp,
+  MoreHorizontal,
 } from "lucide-react";
 import type { Conversation, Project } from "@ai-experience/core";
 import { Avatar, AvatarFallback, AvatarImage, Badge } from "@ai-experience/primitives/display";
@@ -174,15 +175,46 @@ export function ChatSidebar({ className, onNavigate, forceVisible }: ChatSidebar
         </SimpleTooltip>
       </div>
 
-      <div className="px-2 pt-1">
-        <NewChatButton
-          onClick={() => {
-            experience.chat.selectConversation(null);
-            experience.chat.setDraft("new", "");
-            navigate(routes.chat());
-            closeIfMobile();
-          }}
-        />
+      <div className="flex items-center gap-1 px-2 pt-1">
+        <div className="min-w-0 flex-1">
+          <NewChatButton
+            onClick={() => {
+              experience.chat.selectConversation(null);
+              experience.chat.setDraft("new", "");
+              navigate(routes.chat());
+              closeIfMobile();
+            }}
+          />
+        </div>
+        <MenuRenderer
+          align="end"
+          items={[
+            {
+              id: "new",
+              label: "New chat",
+              icon: "plus",
+              onSelect: () => {
+                experience.chat.selectConversation(null);
+                navigate(routes.chat());
+                closeIfMobile();
+              },
+            },
+            {
+              id: "temporary",
+              label: "Temporary chat",
+              icon: "clock",
+              onSelect: () => {
+                const conversation = experience.chat.createConversation({ temporary: true });
+                navigate(routes.chat(conversation.id));
+                closeIfMobile();
+              },
+            },
+          ]}
+        >
+          <IconButton label="New chat options" size="sm" className="text-ax-muted">
+            <MoreHorizontal />
+          </IconButton>
+        </MenuRenderer>
       </div>
 
       <SidebarNav

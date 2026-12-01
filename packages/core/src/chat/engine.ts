@@ -119,15 +119,22 @@ export class ChatEngine {
     }));
   }
 
+  private persistedSnapshot(): ChatSnapshot {
+    const { conversations, order } = this.store.getState();
+    return {
+      conversations: Object.fromEntries(
+        Object.entries(conversations).filter(([, conversation]) => !conversation.temporary),
+      ),
+      order: order.filter((id) => !conversations[id]?.temporary),
+    };
+  }
+
   private persistNow(): void {
     if (this.persistTimer) {
       clearTimeout(this.persistTimer);
       this.persistTimer = undefined;
     }
-    this.options.persist?.({
-      conversations: this.store.getState().conversations,
-      order: this.store.getState().order,
-    });
+    this.options.persist?.(this.persistedSnapshot());
   }
 
   flush = (): void => this.persistNow();
@@ -136,10 +143,7 @@ export class ChatEngine {
     if (this.persistTimer) clearTimeout(this.persistTimer);
     this.persistTimer = setTimeout(() => {
       this.persistTimer = undefined;
-      this.options.persist?.({
-        conversations: this.store.getState().conversations,
-        order: this.store.getState().order,
-      });
+      this.options.persist?.(this.persistedSnapshot());
     }, 180);
   }
 
@@ -190,7 +194,7 @@ export class ChatEngine {
     this.store.setState((prev) => ({
       ...prev,
       conversations: { ...prev.conversations, [conversation.id]: conversation },
-      order: [conversation.id, ...prev.order],
+      order: conversation.temporary ? prev.order : [conversation.id, ...prev.order],
       activeId: input?.activate === false ? prev.activeId : conversation.id,
       error: null,
     }));

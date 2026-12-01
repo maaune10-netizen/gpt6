@@ -187,3 +187,21 @@ test("composer attaches a file through session storage", async ({ page }) => {
   await expect(log.getByText("Summarize this file")).toBeVisible();
   await expect(log.getByText("notes.txt")).toBeVisible();
 });
+
+test("temporary chats are ephemeral and stay out of history", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "New chat options" }).click();
+  await page.getByRole("menuitem", { name: "Temporary chat" }).click();
+  await expect(page.getByText("Temporary", { exact: true })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Share conversation" })).toHaveCount(0);
+  const composer = page.getByRole("textbox", { name: "Message composer" });
+  await composer.fill("Temporary secret");
+  await composer.press("Enter");
+  const log = page.getByRole("log", { name: "Conversation" });
+  await expect(log.getByText("Temporary secret")).toBeVisible();
+  await expect(page.locator("aside").getByText("Temporary secret")).toHaveCount(0);
+  const url = page.url();
+  await page.reload();
+  await expect(page).toHaveURL(url);
+  await expect(page.getByText("Temporary secret")).toHaveCount(0);
+});

@@ -5,7 +5,7 @@ test("mobile layout opens the sidebar sheet and sends a message", async ({ page 
   await expect(page.getByRole("heading", { name: "What can I help with?" })).toBeVisible();
   await expect(page.locator("aside").first()).toBeHidden();
   await page.getByRole("button", { name: "Open sidebar" }).click();
-  await expect(page.getByRole("button", { name: /^New chat/ })).toBeVisible();
+  await expect(page.getByRole("button", { name: /^New chat ⌘/ })).toBeVisible();
   await page.getByRole("button", { name: "Close navigation" }).click();
   await expect(page.getByRole("dialog")).toHaveCount(0);
   const composer = page.getByRole("textbox", { name: "Message composer" });

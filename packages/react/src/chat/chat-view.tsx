@@ -204,17 +204,20 @@ export function ChatView({
           ) : null}
         </div>
         <div className="ms-auto flex items-center gap-1">
+          {conversation?.temporary ? <Badge variant="outline">Temporary</Badge> : null}
           {conversation?.shared ? <Badge variant="outline">Shared</Badge> : null}
-          <SimpleTooltip label="Share">
-            <IconButton
-              label="Share conversation"
-              size="sm"
-              onClick={() => void share()}
-              disabled={!conversation}
-            >
-              <Share2 />
-            </IconButton>
-          </SimpleTooltip>
+          {!conversation?.temporary ? (
+            <SimpleTooltip label="Share">
+              <IconButton
+                label="Share conversation"
+                size="sm"
+                onClick={() => void share()}
+                disabled={!conversation}
+              >
+                <Share2 />
+              </IconButton>
+            </SimpleTooltip>
+          ) : null}
           {conversation ? (
             <MenuRenderer
               align="end"

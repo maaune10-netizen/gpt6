@@ -17,31 +17,34 @@ export function conversationMenuItems(
 ): MenuItem[] {
   const items: MenuItem[] = [
     { id: "rename", label: "Rename", icon: "pencil", onSelect: actions.onRename },
-    ...(actions.onShare
-      ? [
-          {
-            id: "share",
-            label: conversation.shared ? "Copy share link" : "Share",
-            icon: "share",
-            onSelect: actions.onShare,
-          },
-        ]
-      : []),
-    {
-      id: "pin",
-      label: conversation.pinned ? "Unpin" : "Pin",
-      icon: conversation.pinned ? "pin-off" : "pin",
-      onSelect: actions.onPin,
-    },
-    {
-      id: "archive",
-      label: conversation.archived ? "Unarchive" : "Archive",
-      icon: "archive",
-      onSelect: actions.onArchive,
-    },
   ];
 
-  if (actions.projects?.length) {
+  if (!conversation.temporary) {
+    if (actions.onShare) {
+      items.push({
+        id: "share",
+        label: conversation.shared ? "Copy share link" : "Share",
+        icon: "share",
+        onSelect: actions.onShare,
+      });
+    }
+    items.push(
+      {
+        id: "pin",
+        label: conversation.pinned ? "Unpin" : "Pin",
+        icon: conversation.pinned ? "pin-off" : "pin",
+        onSelect: actions.onPin,
+      },
+      {
+        id: "archive",
+        label: conversation.archived ? "Unarchive" : "Archive",
+        icon: "archive",
+        onSelect: actions.onArchive,
+      },
+    );
+  }
+
+  if (!conversation.temporary && actions.projects?.length) {
     items.push({
       id: "move",
       label: "Move to project",
@@ -54,7 +57,7 @@ export function conversationMenuItems(
       })),
     });
   }
-  if (conversation.projectId) {
+  if (!conversation.temporary && conversation.projectId) {
     items.push({
       id: "remove-project",
       label: "Remove from project",

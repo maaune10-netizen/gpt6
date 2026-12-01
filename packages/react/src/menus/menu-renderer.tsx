@@ -3,6 +3,7 @@
 import * as React from "react";
 import {
   Archive,
+  Clock,
   ArchiveRestore,
   ArrowUpRight,
   Bot,
@@ -55,6 +56,7 @@ const ICONS: Record<string, React.ComponentType<{ className?: string }>> = {
   "archive-restore": ArchiveRestore,
   "arrow-up-right": ArrowUpRight,
   bot: Bot,
+  clock: Clock,
   copy: Copy,
   download: Download,
   flag: Flag,
