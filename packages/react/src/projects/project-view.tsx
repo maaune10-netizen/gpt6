@@ -197,14 +197,62 @@ export function ProjectView({ projectId }: ProjectViewProps) {
           ) : (
             <ul className="mt-3 flex flex-wrap gap-2">
               {project.files.map((file) => (
-                <li key={file.id}>
+                <li key={file.id} className="flex items-center gap-1">
                   <FileCard
                     name={file.name}
                     mimeType={file.mimeType}
                     size={file.size}
                     url={file.url}
-                    onRemove={() => experience.projects.removeFile(project.id, file.id)}
                   />
+                  <MenuRenderer
+                    align="end"
+                    items={[
+                      ...(file.url
+                        ? [
+                            {
+                              id: "open",
+                              label: "Open",
+                              icon: "arrow-up-right",
+                              onSelect: () =>
+                                window.open(file.url, "_blank", "noopener,noreferrer"),
+                            },
+                            {
+                              id: "download",
+                              label: "Download",
+                              icon: "download",
+                              onSelect: () => {
+                                if (!file.url) return;
+                                const link = document.createElement("a");
+                                link.href = file.url;
+                                link.download = file.name;
+                                link.click();
+                              },
+                            },
+                          ]
+                        : []),
+                      {
+                        id: "copy-name",
+                        label: "Copy file name",
+                        icon: "copy",
+                        onSelect: () => {
+                          void navigator.clipboard?.writeText(file.name).catch(() => undefined);
+                          toast({ title: "File name copied", description: file.name });
+                        },
+                      },
+                      {
+                        id: "remove",
+                        label: "Remove from project",
+                        icon: "trash",
+                        variant: "danger" as const,
+                        separatorBefore: true,
+                        onSelect: () => experience.projects.removeFile(project.id, file.id),
+                      },
+                    ]}
+                  >
+                    <IconButton label={`File options for ${file.name}`} size="sm">
+                      <MoreHorizontal className="size-4" />
+                    </IconButton>
+                  </MenuRenderer>
                 </li>
               ))}
             </ul>

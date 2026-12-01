@@ -19,6 +19,15 @@ test("creates a project and restores it after reload", async ({ page }) => {
   await page.getByRole("button", { name: "Create project" }).click();
   await expect(page).toHaveURL(/\/projects\/proj_/);
   await expect(page.getByRole("heading", { name: "Launch plan" })).toBeVisible();
+  await page.locator('input[type="file"][aria-label="Add project files"]').setInputFiles({
+    name: "brief.txt",
+    mimeType: "text/plain",
+    buffer: Buffer.from("project brief"),
+  });
+  await expect(page.getByText("brief.txt")).toBeVisible();
+  await page.getByRole("button", { name: "File options for brief.txt" }).click();
+  await page.getByRole("menuitem", { name: "Remove from project" }).click();
+  await expect(page.getByText("No files yet")).toBeVisible();
   await page.reload();
   await expect(page.getByRole("heading", { name: "Launch plan" })).toBeVisible();
   await page.getByRole("button", { name: "All projects" }).click();
@@ -296,4 +305,16 @@ test("sorts chats by title and persists the choice", async ({ page }) => {
   await expect(items.last()).toContainText("Zebra");
   await page.reload();
   await expect(page.locator("aside ul li").first()).toContainText("Alpha");
+});
+
+test("app options menu opens details without faking a connection", async ({ page }) => {
+  await page.goto("/apps");
+  await expect(page.getByRole("heading", { name: "Apps" })).toBeVisible();
+  await page.getByRole("button", { name: "Options for GitHub" }).click();
+  await page.getByRole("menuitem", { name: "Details" }).click();
+  const dialog = page.getByRole("dialog");
+  await expect(dialog).toContainText("GitHub");
+  await expect(dialog).toContainText("repo:read");
+  await page.keyboard.press("Escape");
+  await expect(page.getByText("Requires an ApplicationsProvider.").first()).toBeVisible();
 });

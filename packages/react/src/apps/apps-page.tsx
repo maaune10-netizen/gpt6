@@ -1,10 +1,10 @@
 "use client";
 
 import * as React from "react";
-import { Check, Plug, ShieldCheck, Unplug } from "lucide-react";
+import { Check, MoreHorizontal, Plug, ShieldCheck, Unplug } from "lucide-react";
 import type { AppDefinition, AppConnection } from "@ai-experience/core";
 import { Badge, Spinner } from "@ai-experience/primitives/display";
-import { Button } from "@ai-experience/primitives/button";
+import { Button, IconButton } from "@ai-experience/primitives/button";
 import {
   Dialog,
   DialogContent,
@@ -15,6 +15,7 @@ import {
 import { EmptyState, SearchInput } from "@ai-experience/primitives/states";
 import { useToast } from "@ai-experience/primitives/toast";
 import { useEngineState, useExperience } from "../hooks";
+import { MenuRenderer } from "../menus/menu-renderer";
 
 export function AppsPage() {
   const experience = useExperience();
@@ -137,9 +138,41 @@ export function AppsPage() {
                       {connected ? <Unplug className="size-3.5" /> : <Plug className="size-3.5" />}
                       {connected ? "Disconnect" : "Connect"}
                     </Button>
-                    <Button size="sm" variant="ghost" onClick={() => setDetails(app)}>
-                      Details
-                    </Button>
+                    <MenuRenderer
+                      align="end"
+                      items={[
+                        {
+                          id: "details",
+                          label: "Details",
+                          icon: "settings",
+                          onSelect: () => setDetails(app),
+                        },
+                        ...(app.docsUrl
+                          ? [
+                              {
+                                id: "docs",
+                                label: "Documentation",
+                                icon: "arrow-up-right",
+                                onSelect: () =>
+                                  window.open(app.docsUrl, "_blank", "noopener,noreferrer"),
+                              },
+                            ]
+                          : []),
+                        {
+                          id: "copy-id",
+                          label: "Copy app id",
+                          icon: "copy",
+                          onSelect: () => {
+                            void navigator.clipboard?.writeText(app.id).catch(() => undefined);
+                            toast({ title: "App id copied", description: app.id });
+                          },
+                        },
+                      ]}
+                    >
+                      <IconButton label={`Options for ${app.name}`} size="sm">
+                        <MoreHorizontal className="size-4" />
+                      </IconButton>
+                    </MenuRenderer>
                   </div>
                   {!experience.apps.isConfigured ? (
                     <p className="mt-2 text-[11px] text-ax-subtle">
