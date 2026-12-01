@@ -66,7 +66,7 @@ All components are React 19 client components. Import paths use the published su
 | `ImagesPage` | `images` | Prompt, styles, reference uploads, gallery, lightbox, per-image menu, regenerate, download, delete, rotate/flip editor | image engine |
 | `ImageEditorDialog` | `image-editor` | Canvas rotate/flip, reset, save-as-new-copy; cross-origin export error | primitives |
 | `SettingsPage` | `settings` | 9 sections with behavioural controls | settings store |
-| `SearchDialog` | `search` | ⌘K command palette + debounced chat search, arrow/Enter selection | search provider |
+| `SearchDialog` | `search` | ⌘K command palette + debounced chat/project search, arrow/Enter selection | search provider |
 | `VoicePanel` | `voice` | Orb, status, transcript, mute, interrupt, end | voice engine |
 
 ## Hooks

@@ -35,6 +35,7 @@ Initial unreleased build.
 - ⌘K palette now combines commands (new/temporary chat, Images, Apps, Projects, Settings, Archived, theme) with chat search and unified arrow/Enter navigation.
 - Composer reasoning selector: the active model’s reasoning levels are chosen inline; the header model menu keeps model selection only.
 - Image editor: rotate/flip/reset on a canvas and save a new copy (`ImageEngine.addEdited`); the source image is untouched.
+- ⌘K now includes matching projects (name/description) and opens them directly; `ReasoningSelector` and `ImageEditorDialog` are exported from the React root.
 
 ### Verified
 

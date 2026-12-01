@@ -44,6 +44,11 @@ test("creates a project and restores it after reload", async ({ page }) => {
   await expect(
     page.getByRole("main").getByRole("button", { name: "Launch plan", exact: true }),
   ).toBeVisible();
+  await page.keyboard.press("Control+k");
+  await page.getByRole("textbox", { name: "Search chats and commands" }).fill("Launch plan");
+  await expect(page.getByRole("option", { name: /Launch plan/ })).toBeVisible();
+  await page.getByRole("option", { name: /Launch plan/ }).click();
+  await expect(page).toHaveURL(/\/projects\/proj_/);
 });
 
 test("switches theme and persists it", async ({ page }) => {

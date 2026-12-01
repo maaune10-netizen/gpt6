@@ -16,12 +16,12 @@ import {
   Sun,
   X,
 } from "lucide-react";
-import type { SearchHit } from "@ai-experience/core";
+import type { Project, SearchHit } from "@ai-experience/core";
 import { Badge } from "@ai-experience/primitives/display";
 import { Dialog, DialogContent, DialogTitle } from "@ai-experience/primitives/dialog";
 import { IconButton } from "@ai-experience/primitives/button";
 import { cn } from "@ai-experience/primitives/utils";
-import { useExperience } from "../hooks";
+import { useEngineState, useExperience } from "../hooks";
 import { useExperienceUi } from "../provider";
 import { routes } from "../routes";
 
@@ -32,6 +32,7 @@ export interface SearchDialogProps {
 
 export function SearchDialog({ open, onOpenChange }: SearchDialogProps) {
   const experience = useExperience();
+  const projects = useEngineState(experience.projects);
   const { navigate, features, theme, setTheme } = useExperienceUi();
   const [query, setQuery] = React.useState("");
   const [hits, setHits] = React.useState<SearchHit[]>([]);
@@ -162,10 +163,25 @@ export function SearchDialog({ open, onOpenChange }: SearchDialogProps) {
     return () => window.clearTimeout(timer);
   }, [query, open, experience]);
 
+  const projectMatches = React.useMemo(() => {
+    const needle = query.trim().toLowerCase();
+    if (!needle) return [];
+    return projects.order
+      .map((id) => projects.projects[id])
+      .filter((project): project is Project => Boolean(project) && !project?.archived)
+      .filter((project) =>
+        `${project.name} ${project.description ?? ""}`.toLowerCase().includes(needle),
+      )
+      .slice(0, 5);
+  }, [projects, query]);
+
   const entries: (
-    { kind: "command"; command: (typeof commands)[number] } | { kind: "hit"; hit: SearchHit }
+    | { kind: "command"; command: (typeof commands)[number] }
+    | { kind: "hit"; hit: SearchHit }
+    | { kind: "project"; project: Project }
   )[] = [
     ...visibleCommands.map((command) => ({ kind: "command" as const, command })),
+    ...projectMatches.map((project) => ({ kind: "project" as const, project })),
     ...hits.map((hit) => ({ kind: "hit" as const, hit })),
   ];
 
@@ -176,6 +192,7 @@ export function SearchDialog({ open, onOpenChange }: SearchDialogProps) {
 
   const runEntry = (entry: (typeof entries)[number]) => {
     if (entry.kind === "command") entry.command.run();
+    else if (entry.kind === "project") navigate(routes.project(entry.project.id));
     else openHit(entry.hit);
     onOpenChange(false);
   };
@@ -258,6 +275,39 @@ export function SearchDialog({ open, onOpenChange }: SearchDialogProps) {
                         >
                           <Icon className="size-4 shrink-0 text-ax-muted" />
                           <span className="min-w-0 flex-1 truncate">{entry.command.label}</span>
+                          {index === active ? (
+                            <CornerDownLeft className="size-3.5 text-ax-subtle" />
+                          ) : null}
+                        </button>
+                      </li>
+                    );
+                  }
+                  if (entry.kind === "project") {
+                    return (
+                      <li key={`project-${entry.project.id}`}>
+                        <button
+                          type="button"
+                          role="option"
+                          aria-selected={index === active}
+                          onMouseEnter={() => setActive(index)}
+                          onClick={() => runEntry(entry)}
+                          className={cn(
+                            "flex w-full items-center gap-2 rounded-lg px-2 py-2 text-start",
+                            index === active && "bg-ax-surface-hover",
+                          )}
+                        >
+                          <FolderClosed className="size-4 shrink-0 text-ax-muted" />
+                          <span className="min-w-0 flex-1">
+                            <span className="block truncate text-ax-base font-medium">
+                              {entry.project.name}
+                            </span>
+                            {entry.project.description ? (
+                              <span className="block truncate text-[12px] text-ax-muted">
+                                {entry.project.description}
+                              </span>
+                            ) : null}
+                          </span>
+                          <Badge variant="outline">project</Badge>
                           {index === active ? (
                             <CornerDownLeft className="size-3.5 text-ax-subtle" />
                           ) : null}
