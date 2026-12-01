@@ -243,3 +243,74 @@ export function Sheet({
     </DialogPrimitive.Root>
   );
 }
+
+export interface DrawerProps {
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+  title: string;
+  description?: string;
+  side?: "left" | "right";
+  size?: "sm" | "md" | "lg";
+  footer?: React.ReactNode;
+  children: React.ReactNode;
+  className?: string;
+}
+
+/** Edge-anchored drawer with a labelled heading, description and optional footer. */
+export function Drawer({
+  open,
+  onOpenChange,
+  title,
+  description,
+  side = "right",
+  size = "md",
+  footer,
+  children,
+  className,
+}: DrawerProps) {
+  const width =
+    size === "sm"
+      ? "w-[min(88vw,320px)]"
+      : size === "lg"
+        ? "w-[min(92vw,560px)]"
+        : "w-[min(90vw,420px)]";
+  return (
+    <DialogPrimitive.Root open={open} onOpenChange={onOpenChange}>
+      <DialogPrimitive.Portal>
+        <DialogOverlay />
+        <DialogPrimitive.Content
+          className={cn(
+            "fixed inset-y-0 z-[var(--ax-z-modal)] flex flex-col border-ax-border bg-ax-bg-elevated shadow-dialog focus:outline-none",
+            side === "right" ? "right-0 border-s" : "left-0 border-e",
+            width,
+            className,
+          )}
+        >
+          <div className="flex items-start justify-between gap-3 border-b border-ax-border p-4">
+            <div className="min-w-0">
+              <DialogPrimitive.Title className="text-ax-lg font-semibold">
+                {title}
+              </DialogPrimitive.Title>
+              {description ? (
+                <DialogPrimitive.Description className="mt-1 text-ax-sm text-ax-muted">
+                  {description}
+                </DialogPrimitive.Description>
+              ) : null}
+            </div>
+            <DialogPrimitive.Close asChild>
+              <button
+                type="button"
+                aria-label="Close drawer"
+                className="rounded-md p-1.5 text-ax-muted hover:bg-ax-surface-hover hover:text-ax-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ax-focus"
+              >
+                <X className="size-4" />
+              </button>
+            </DialogPrimitive.Close>
+          </div>
+          <div className="ax-scrollbar min-h-0 flex-1 overflow-y-auto p-4">{children}</div>
+          {footer ? <div className="border-t border-ax-border p-4">{footer}</div> : null}
+        </DialogPrimitive.Content>
+      </DialogPrimitive.Portal>
+    </DialogPrimitive.Root>
+  );
+}

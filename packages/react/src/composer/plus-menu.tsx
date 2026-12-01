@@ -11,8 +11,10 @@ import {
   GraduationCap,
   PencilRuler,
   Paperclip,
+  Boxes,
+  Blocks,
 } from "lucide-react";
-import type { ToolDefinition } from "@ai-experience/core";
+import type { AppDefinition, ToolDefinition } from "@ai-experience/core";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -40,6 +42,10 @@ export interface PlusMenuProps {
   selectedToolIds: string[];
   onToggleTool: (toolId: string, enabled: boolean) => void;
   onPickFiles: () => void;
+  /** Connected applications the composer may invoke. Never pass disconnected apps. */
+  apps?: AppDefinition[];
+  selectedAppIds?: string[];
+  onToggleApp?: (appId: string, enabled: boolean) => void;
   disabled?: boolean;
 }
 
@@ -49,6 +55,9 @@ export function PlusMenu({
   selectedToolIds,
   onToggleTool,
   onPickFiles,
+  apps = [],
+  selectedAppIds = [],
+  onToggleApp,
   disabled,
 }: PlusMenuProps) {
   const pickerTools = tools.filter((tool) => tool.picker);
@@ -82,6 +91,34 @@ export function PlusMenu({
         <DropdownMenuSeparator />
         {groups.length === 0 ? (
           <p className="px-2 py-1.5 text-ax-sm text-ax-muted">No tools registered.</p>
+        ) : null}
+        {apps.length > 0 && onToggleApp ? (
+          <>
+            <DropdownMenuSeparator />
+            <DropdownMenuLabel className="flex items-center gap-1.5">
+              <Boxes className="size-3.5" /> Apps
+            </DropdownMenuLabel>
+            {apps.map((app) => {
+              const selected = selectedAppIds.includes(app.id);
+              return (
+                <DropdownMenuItem
+                  key={app.id}
+                  icon={<Blocks />}
+                  onSelect={() => onToggleApp(app.id, !selected)}
+                >
+                  <span className="flex w-full items-center gap-2">
+                    <span className="min-w-0 flex-1">
+                      <span className="block truncate">{app.name}</span>
+                      <span className="block truncate text-[11px] text-ax-muted">
+                        {app.description}
+                      </span>
+                    </span>
+                    {selected ? <Check className="size-4 text-ax-accent" /> : null}
+                  </span>
+                </DropdownMenuItem>
+              );
+            })}
+          </>
         ) : null}
         {groups.map(([category, items], index) => (
           <React.Fragment key={category}>

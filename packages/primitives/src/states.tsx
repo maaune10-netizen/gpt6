@@ -88,7 +88,7 @@ export function ErrorState({
         className,
       )}
     >
-      <div className="flex items-center gap-2 text-ax-danger">
+      <div className="flex items-center gap-2 text-ax-danger-soft-fg">
         <AlertCircle className="size-4" />
         <p className="text-ax-base font-medium">{title}</p>
       </div>

@@ -64,7 +64,7 @@ export function AppsPage() {
         {apps.error ? (
           <p
             role="alert"
-            className="mt-4 rounded-xl border border-ax-danger/30 bg-ax-danger/5 px-3 py-2 text-ax-sm text-ax-danger"
+            className="mt-4 rounded-xl border border-ax-danger/30 bg-ax-danger/5 px-3 py-2 text-ax-sm text-ax-danger-soft-fg"
           >
             {apps.error}
           </p>

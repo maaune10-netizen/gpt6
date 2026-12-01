@@ -16,8 +16,10 @@ import { visibleMessages } from "@ai-experience/core/branches";
 import {
   Badge,
   Button,
+  ButtonGroup,
   Checkbox,
   Dialog,
+  Drawer,
   DialogContent,
   DialogDescription,
   DialogHeader,
@@ -32,9 +34,12 @@ import {
   RadioGroup,
   RadioGroupItem,
   SearchInput,
+  SegmentedControl,
   Skeleton,
   Spinner,
   Switch,
+  ToggleGroup,
+  ToggleGroupItem,
   Textarea,
   ToastProvider,
   TooltipProvider,
@@ -366,6 +371,8 @@ function PrimitivesGallery() {
   const [progress, setProgress] = React.useState(40);
   const [failed, setFailed] = React.useState(true);
   const [rtl, setRtl] = React.useState(false);
+  const [segment, setSegment] = React.useState("grid");
+  const [drawerOpen, setDrawerOpen] = React.useState(false);
 
   return (
     <div>
@@ -431,6 +438,47 @@ function PrimitivesGallery() {
             </RadioGroup>
           </div>
         </div>
+      </Section>
+
+      <Section
+        title="Grouping & overlays"
+        description="Button groups, segmented controls and drawers."
+      >
+        <Example title="Grouped controls">
+          <div className="flex flex-wrap items-center gap-4">
+            <ButtonGroup>
+              <Button variant="secondary">Day</Button>
+              <Button variant="secondary">Week</Button>
+              <Button variant="secondary">Month</Button>
+            </ButtonGroup>
+            <SegmentedControl
+              ariaLabel="Layout"
+              value={segment}
+              onValueChange={setSegment}
+              options={[
+                { value: "grid", label: "Grid" },
+                { value: "list", label: "List" },
+              ]}
+            />
+            <ToggleGroup type="multiple" defaultValue={["bold"]} aria-label="Formatting">
+              <ToggleGroupItem value="bold">Bold</ToggleGroupItem>
+              <ToggleGroupItem value="italic">Italic</ToggleGroupItem>
+            </ToggleGroup>
+            <Button variant="outline" onClick={() => setDrawerOpen(true)}>
+              Open drawer
+            </Button>
+          </div>
+          <p className="mt-2 text-ax-sm text-ax-muted">Layout: {segment}</p>
+          <Drawer
+            open={drawerOpen}
+            onOpenChange={setDrawerOpen}
+            title="Filters"
+            description="A reusable edge drawer built on the dialog primitive."
+            footer={<Button onClick={() => setDrawerOpen(false)}>Apply</Button>}
+          >
+            <p className="text-ax-base">Drawer content scrolls independently from the page.</p>
+          </Drawer>
+        </Example>
       </Section>
 
       <Section title="Feedback" description="Badges, spinners, skeletons, progress, toasts.">

@@ -1,16 +1,17 @@
 "use client";
 
 import * as React from "react";
-import { Download, Image as ImageIcon, RefreshCw, Sparkles, Trash2 } from "lucide-react";
-import type { ImageGeneration } from "@ai-experience/core";
+import { Image as ImageIcon, ImagePlus, MoreHorizontal, Sparkles, X } from "lucide-react";
+import type { Attachment, ImageGeneration, MenuItem } from "@ai-experience/core";
+import { createId, nowIso } from "@ai-experience/core/utils";
 import { Badge } from "@ai-experience/primitives/display";
 import { Button, IconButton } from "@ai-experience/primitives/button";
 import { EmptyState } from "@ai-experience/primitives/states";
-import { SimpleTooltip } from "@ai-experience/primitives/overlays";
 import { cn } from "@ai-experience/primitives/utils";
 import { useToast } from "@ai-experience/primitives/toast";
 import { useEngineState, useExperience } from "../hooks";
 import { Lightbox } from "../rich/renderer";
+import { MenuRenderer } from "../menus/menu-renderer";
 
 const STYLES = ["Photo", "Illustration", "3D", "Minimal", "Watercolor"];
 
@@ -21,17 +22,91 @@ export function ImagesPage() {
   const [prompt, setPrompt] = React.useState("");
   const [style, setStyle] = React.useState(STYLES[0]!);
   const [lightbox, setLightbox] = React.useState<string | null>(null);
+  const [references, setReferences] = React.useState<Attachment[]>([]);
+  const referenceInput = React.useRef<HTMLInputElement>(null);
+
+  const addReferences = (files: File[]) => {
+    const next = files
+      .filter((file) => file.type.startsWith("image/"))
+      .map<Attachment>((file) => ({
+        id: createId("ref"),
+        kind: "image",
+        name: file.name,
+        mimeType: file.type,
+        size: file.size,
+        url: URL.createObjectURL(file),
+        status: "ready",
+        progress: 100,
+        createdAt: nowIso(),
+      }));
+    if (next.length) setReferences((current) => [...current, ...next].slice(0, 4));
+  };
 
   const generate = async () => {
     if (!prompt.trim()) return;
     const generation = await experience.images.generate({
       prompt: `${prompt.trim()} — ${style.toLowerCase()} style`,
       count: 1,
+      references,
     });
     if (generation.status === "error" && generation.error) {
       toast({ title: "Image generation failed", description: generation.error, variant: "error" });
     }
     setPrompt("");
+    setReferences([]);
+  };
+
+  const generationMenu = (generation: ImageGeneration): MenuItem[] => {
+    const url = generation.images[0]?.url;
+    return [
+      {
+        id: "open",
+        label: "Open",
+        icon: "image",
+        disabled: !url,
+        onSelect: () => {
+          if (url) setLightbox(url);
+        },
+      },
+      {
+        id: "download",
+        label: "Download",
+        icon: "download",
+        disabled: !url,
+        onSelect: () => {
+          if (!url) return;
+          const link = document.createElement("a");
+          link.href = url;
+          link.download = `image-${generation.id}.png`;
+          link.click();
+        },
+      },
+      {
+        id: "share",
+        label: "Copy image link",
+        icon: "link",
+        disabled: !url,
+        onSelect: () => {
+          if (!url) return;
+          void navigator.clipboard?.writeText(url).catch(() => undefined);
+          toast({ title: "Image link copied" });
+        },
+      },
+      {
+        id: "regenerate",
+        label: "Regenerate",
+        icon: "refresh",
+        onSelect: () => void experience.images.retry(generation.id),
+      },
+      {
+        id: "delete",
+        label: "Delete",
+        icon: "trash",
+        variant: "danger",
+        separatorBefore: true,
+        onSelect: () => experience.images.remove(generation.id),
+      },
+    ];
   };
 
   const list = images.order
@@ -65,6 +140,46 @@ export function ImagesPage() {
               className="w-full resize-none bg-transparent px-1 py-1.5 text-ax-lg placeholder:text-ax-muted focus:outline-none"
             />
           </label>
+          <div className="flex flex-wrap items-center gap-2 px-1 pb-2">
+            <input
+              ref={referenceInput}
+              type="file"
+              accept="image/*"
+              multiple
+              aria-label="Reference images"
+              className="sr-only"
+              onChange={(event) => {
+                addReferences([...(event.target.files ?? [])]);
+                event.target.value = "";
+              }}
+            />
+            <Button size="sm" variant="ghost" onClick={() => referenceInput.current?.click()}>
+              <ImagePlus className="size-3.5" /> Reference
+              {references.length ? (
+                <span className="ms-1 text-ax-muted">{references.length}</span>
+              ) : null}
+            </Button>
+            {references.map((reference) => (
+              <span key={reference.id} className="relative inline-flex">
+                <img
+                  src={reference.url}
+                  alt={reference.name}
+                  className="size-8 rounded-md border border-ax-border object-cover"
+                />
+                <button
+                  type="button"
+                  aria-label={`Remove reference ${reference.name}`}
+                  onClick={() =>
+                    setReferences((current) => current.filter((item) => item.id !== reference.id))
+                  }
+                  className="absolute -right-1.5 -top-1.5 flex size-4 items-center justify-center rounded-full bg-ax-accent text-ax-accent-fg"
+                >
+                  <X className="size-2.5" />
+                </button>
+              </span>
+            ))}
+          </div>
+
           <div className="flex flex-wrap items-center gap-1.5 border-t border-ax-border pt-2">
             {STYLES.map((option) => (
               <button
@@ -156,43 +271,11 @@ export function ImagesPage() {
                   <p className="line-clamp-2 min-w-0 flex-1 text-ax-sm text-ax-muted">
                     {generation.prompt}
                   </p>
-                  <div className="flex shrink-0 items-center">
-                    <SimpleTooltip label="Download">
-                      <IconButton
-                        label="Download image"
-                        size="sm"
-                        disabled={!generation.images[0]}
-                        onClick={() => {
-                          const url = generation.images[0]?.url;
-                          if (!url) return;
-                          const link = document.createElement("a");
-                          link.href = url;
-                          link.download = `image-${generation.id}.png`;
-                          link.click();
-                        }}
-                      >
-                        <Download className="size-3.5" />
-                      </IconButton>
-                    </SimpleTooltip>
-                    <SimpleTooltip label="Regenerate">
-                      <IconButton
-                        label="Regenerate image"
-                        size="sm"
-                        onClick={() => void experience.images.retry(generation.id)}
-                      >
-                        <RefreshCw className="size-3.5" />
-                      </IconButton>
-                    </SimpleTooltip>
-                    <SimpleTooltip label="Delete">
-                      <IconButton
-                        label="Delete image"
-                        size="sm"
-                        onClick={() => experience.images.remove(generation.id)}
-                      >
-                        <Trash2 className="size-3.5" />
-                      </IconButton>
-                    </SimpleTooltip>
-                  </div>
+                  <MenuRenderer align="end" items={generationMenu(generation)}>
+                    <IconButton label={`Options for ${generation.prompt}`} size="sm">
+                      <MoreHorizontal className="size-4" />
+                    </IconButton>
+                  </MenuRenderer>
                 </div>
                 <div className="absolute left-2 top-2">
                   <Badge

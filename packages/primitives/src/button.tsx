@@ -16,11 +16,13 @@ const base =
   "inline-flex items-center justify-center gap-2 whitespace-nowrap font-medium transition-colors duration-[var(--ax-duration-fast)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ax-focus focus-visible:ring-offset-2 focus-visible:ring-offset-ax-bg disabled:pointer-events-none disabled:opacity-50 [&_svg]:shrink-0 [&_svg]:size-[18px]";
 
 const variants: Record<ButtonVariant, string> = {
-  primary: "bg-ax-accent text-ax-accent-fg hover:bg-ax-accent-hover",
+  primary:
+    "border border-transparent bg-ax-accent text-ax-accent-fg shadow-[var(--ax-button-shadow)] hover:bg-ax-accent-hover active:bg-ax-accent-active",
   secondary: "bg-ax-surface text-ax-fg hover:bg-ax-surface-hover border border-ax-border",
   ghost: "bg-transparent text-ax-fg hover:bg-ax-surface-hover",
   outline: "border border-ax-border bg-transparent text-ax-fg hover:bg-ax-surface-hover",
-  danger: "bg-ax-danger text-white hover:opacity-90",
+  danger:
+    "border border-transparent bg-ax-danger text-ax-danger-fg shadow-[var(--ax-button-shadow)] hover:bg-ax-danger-hover active:bg-ax-danger-active",
   link: "bg-transparent text-ax-link underline-offset-4 hover:underline p-0 h-auto",
 };
 

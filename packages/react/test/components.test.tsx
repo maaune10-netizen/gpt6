@@ -1,8 +1,9 @@
 import * as React from "react";
 import { describe, expect, it, vi } from "vitest";
-import { render, screen, waitFor } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { ToastProvider, TooltipProvider } from "@ai-experience/primitives";
+import { cn } from "@ai-experience/primitives";
 import { ChatComposer } from "../src/composer/composer";
 import { ChatMessage } from "../src/chat/message";
 import { RichContent } from "../src/rich/renderer";
@@ -16,6 +17,14 @@ function Providers({ children }: { children: React.ReactNode }) {
     </ToastProvider>
   );
 }
+
+describe("class merging", () => {
+  it("keeps a text color when a custom font size follows it", () => {
+    expect(cn("text-ax-accent-fg", "text-ax-base")).toContain("text-ax-accent-fg");
+    expect(cn("text-ax-danger-fg", "text-ax-lg")).toContain("text-ax-danger-fg");
+    expect(cn("text-ax-sm", "text-ax-lg")).not.toContain("text-ax-sm");
+  });
+});
 
 describe("ChatComposer", () => {
   it("submits on Enter and keeps drafts on Shift+Enter", async () => {
@@ -194,5 +203,110 @@ describe("MenuRenderer", () => {
     );
     await user.click(screen.getByRole("menuitem", { name: /Rename/ }));
     expect(onRename).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe("ChatComposer apps", () => {
+  it("selects a connected app and includes it in the submit payload", async () => {
+    const user = userEvent.setup();
+    const onSubmit = vi.fn();
+    render(
+      <Providers>
+        <ChatComposer
+          onSubmit={onSubmit}
+          apps={[
+            {
+              id: "calendar",
+              name: "Calendar",
+              description: "Schedule events",
+              tools: ["calendar.create"],
+            },
+          ]}
+          showDictation={false}
+          showVoiceMode={false}
+        />
+      </Providers>,
+    );
+    await user.click(screen.getByRole("button", { name: "Add files and tools" }));
+    await user.click(screen.getByRole("menuitem", { name: /Calendar/ }));
+    await user.type(screen.getByRole("textbox", { name: "Message composer" }), "Book lunch{Enter}");
+    expect(onSubmit).toHaveBeenCalledWith(
+      expect.objectContaining({ appIds: ["calendar"], text: "Book lunch" }),
+    );
+  });
+});
+
+describe("ChatComposer uploads", () => {
+  const file = new File(["report"], "report.txt", { type: "text/plain" });
+
+  it("aborts an in-flight upload when the attachment is removed", async () => {
+    const user = userEvent.setup();
+    let signal: AbortSignal | undefined;
+    const upload = vi.fn(
+      (
+        _file: File | Blob,
+        options?: { signal?: AbortSignal; onProgress?: (value: number) => void },
+      ) => {
+        signal = options?.signal;
+        options?.onProgress?.(20);
+        return new Promise<never>((_resolve, reject) => {
+          options?.signal?.addEventListener("abort", () =>
+            reject(new DOMException("Aborted", "AbortError")),
+          );
+        });
+      },
+    );
+    render(
+      <Providers>
+        <ChatComposer
+          onSubmit={vi.fn()}
+          storage={{ id: "test", upload, remove: vi.fn(), getUrl: vi.fn() }}
+          showTools={false}
+          showDictation={false}
+          showVoiceMode={false}
+        />
+      </Providers>,
+    );
+    const input = screen.getByLabelText("Attach files", { selector: "input" });
+    Object.defineProperty(input, "files", { value: [file], configurable: true });
+    fireEvent.change(input);
+    await screen.findByText("report.txt");
+    await user.click(screen.getByRole("button", { name: "Remove report.txt" }));
+    await waitFor(() => expect(screen.queryByText("report.txt")).not.toBeInTheDocument());
+    expect(signal?.aborted).toBe(true);
+  });
+
+  it("retries a failed upload and enables sending once it is ready", async () => {
+    const user = userEvent.setup();
+    const upload = vi.fn().mockRejectedValueOnce(new Error("Network down")).mockResolvedValueOnce({
+      key: "files/report.txt",
+      url: "blob:report",
+      name: "report.txt",
+      size: file.size,
+      mimeType: file.type,
+    });
+    render(
+      <Providers>
+        <ChatComposer
+          onSubmit={vi.fn()}
+          storage={{ id: "test", upload, remove: vi.fn(), getUrl: vi.fn() }}
+          showTools={false}
+          showDictation={false}
+          showVoiceMode={false}
+        />
+      </Providers>,
+    );
+    const input = screen.getByLabelText("Attach files", { selector: "input" });
+    Object.defineProperty(input, "files", { value: [file], configurable: true });
+    fireEvent.change(input);
+    expect(await screen.findByText("Network down", { selector: "p[role='alert']" })).toBeVisible();
+    await user.click(screen.getByRole("button", { name: "Retry" }));
+    await waitFor(() =>
+      expect(
+        screen.queryByText("Network down", { selector: "p[role='alert']" }),
+      ).not.toBeInTheDocument(),
+    );
+    expect(upload).toHaveBeenCalledTimes(2);
+    expect(screen.getByRole("button", { name: "Send message" })).toBeEnabled();
   });
 });

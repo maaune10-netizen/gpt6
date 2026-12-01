@@ -39,6 +39,11 @@ export function ChatView({
   const chat = useEngineState(experience.chat);
   const projects = useEngineState(experience.projects);
   const settings = useEngineState(experience.settings);
+  const appState = useEngineState(experience.apps);
+  const connectedApps = appState.apps.filter(
+    (app) => appState.connections[app.id]?.status === "connected",
+  );
+  const [appIds, setAppIds] = React.useState<string[]>([]);
   const streamingState = chat.activeId ? chat.streaming[chat.activeId] : undefined;
   const { toast } = useToast();
 
@@ -108,11 +113,14 @@ export function ChatView({
   const submit = async (payload: ComposerSubmitPayload) => {
     persistDraft("");
     nearBottomRef.current = true;
+    const appToolIds = payload.appIds.flatMap(
+      (id) => connectedApps.find((app) => app.id === id)?.tools ?? [],
+    );
     try {
       await experience.chat.send({
         text: payload.text,
         attachments: payload.attachments,
-        toolIds: payload.toolIds,
+        toolIds: [...new Set([...payload.toolIds, ...appToolIds])],
         modelId,
         reasoningLevel,
         conversationId: conversation?.id,
@@ -244,7 +252,7 @@ export function ChatView({
             <WelcomeScreen
               onSuggestion={(suggestion: Suggestion) => {
                 persistDraft(suggestion.prompt);
-                void submit({ text: suggestion.prompt, attachments: [], toolIds: [] });
+                void submit({ text: suggestion.prompt, attachments: [], toolIds: [], appIds: [] });
               }}
               className="pb-4"
             />
@@ -316,6 +324,9 @@ export function ChatView({
             onStop={() => experience.chat.stop(chat.activeId ?? undefined)}
             selectedToolIds={toolIds}
             onSelectedToolIdsChange={(ids) => setToolIds(ids)}
+            apps={connectedApps}
+            selectedAppIds={appIds}
+            onSelectedAppIdsChange={setAppIds}
             showTools={features.attachments}
             showVoiceMode={features.voice}
             onVoiceMode={onVoiceMode}

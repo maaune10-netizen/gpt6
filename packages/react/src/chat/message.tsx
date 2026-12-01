@@ -234,7 +234,7 @@ export function ChatMessage({
           {message.status === "error" ? (
             <div
               role="alert"
-              className="mt-2 flex items-start gap-2 rounded-lg border border-ax-danger/30 bg-ax-danger/5 p-2.5 text-ax-sm text-ax-danger"
+              className="mt-2 flex items-start gap-2 rounded-lg border border-ax-danger/30 bg-ax-danger/5 p-2.5 text-ax-sm text-ax-danger-soft-fg"
             >
               <AlertCircle className="mt-0.5 size-4 shrink-0" />
               <div className="flex-1">
@@ -299,7 +299,7 @@ export function ChatMessage({
                   label="Bad response"
                   size="sm"
                   aria-pressed={feedback === "down"}
-                  className={cn(feedback === "down" && "text-ax-danger")}
+                  className={cn(feedback === "down" && "text-ax-danger-soft-fg")}
                   onClick={() => {
                     const next = feedback === "down" ? null : "down";
                     onFeedbackChange?.(next);

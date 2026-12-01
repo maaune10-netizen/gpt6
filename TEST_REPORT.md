@@ -12,8 +12,8 @@ pnpm test   # turbo: vitest in core, adapters, react, plus no-test packages
 | --- | --- | --- | --- |
 | `@ai-experience/core` | 5 | 34 | PASS |
 | `@ai-experience/adapters` | 1 | 9 | PASS |
-| `@ai-experience/react` (jsdom) | 1 | 9 | PASS |
-| **Total** | **7** | **52** | **PASS** |
+| `@ai-experience/react` (jsdom) | 1 | 13 | PASS |
+| **Total** | **7** | **56** | **PASS** |
 
 Coverage by behaviour (not line coverage):
 
@@ -54,7 +54,7 @@ pnpm build       # 9 tasks successful
 pnpm test:e2e
 ```
 
-**25 passed (~46 s)** across five projects:
+**27 passed (~67 s)** across five projects:
 
 | Project | Test | Verified |
 | --- | --- | --- |
@@ -63,7 +63,7 @@ pnpm test:e2e
 | demo | theme switch + reload | Appearance radio, `html.dark`, persistence |
 | demo | search finds conversations | ⌘K dialog, debounced results, keyboard result |
 | demo | tool selection runs a tool | Plus menu, tool chip, tool-call loop, tool result message |
-| demo | images generate and delete | Prompt, demo provider, gallery image, delete → empty state |
+| demo | images references + menu | Reference upload, demo provider, gallery image, action menu, delete → empty state |
 | demo | share link read-only view | Share provider, clipboard toast, token, `/share/:token`, read-only transcript |
 | demo | archive → list → restore | Menu archive, `/archived`, restore, sidebar restore |
 | responsive | six widths (360/390/768/1024/1440/1920) | No horizontal overflow, composer visible, sidebar breakpoint |
@@ -75,6 +75,8 @@ pnpm test:e2e
 | docs | pages render | Overview, composer page, rich content page |
 | docs | live composer streams | Engine + deterministic provider inside docs |
 | docs | theme lab applies overrides | Colour input and live preview |
+| docs | primary/danger contrast in both themes | Computed colors meet 4.5:1 in light and dark; primary inverts | 
+| docs | drawer + segmented control | Drawer focus/escape, segmented selection updates |
 | a11y | welcome axe scan | Zero serious/critical WCAG 2 A/AA violations |
 | a11y | conversation + settings axe scan | Zero serious/critical violations |
 | mobile | sheet navigation + send | Pixel 7 viewport, sheet open/close, message send, transcript |

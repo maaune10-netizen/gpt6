@@ -45,7 +45,8 @@ export const DropdownMenuItem = React.forwardRef<
       ref={ref}
       className={cn(
         itemBase,
-        destructive && "text-ax-danger focus:bg-ax-danger/10 focus:text-ax-danger",
+        destructive &&
+          "text-ax-danger-soft-fg focus:bg-ax-danger-soft focus:text-ax-danger-soft-fg",
         className,
       )}
       {...props}
@@ -202,7 +203,11 @@ export const ContextMenuItem = React.forwardRef<
   return (
     <ContextMenuPrimitive.Item
       ref={ref}
-      className={cn(itemBase, destructive && "text-ax-danger focus:bg-ax-danger/10", className)}
+      className={cn(
+        itemBase,
+        destructive && "text-ax-danger-soft-fg focus:bg-ax-danger-soft",
+        className,
+      )}
       {...props}
     >
       {icon ? (

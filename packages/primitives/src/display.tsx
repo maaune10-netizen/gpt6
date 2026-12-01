@@ -163,7 +163,7 @@ export function Badge({
     accent: "bg-ax-accent text-ax-accent-fg",
     success: "bg-ax-success/15 text-ax-success",
     warning: "bg-ax-warning/15 text-ax-warning",
-    danger: "bg-ax-danger/15 text-ax-danger",
+    danger: "bg-ax-danger-soft text-ax-danger-soft-fg",
     outline: "border border-ax-border text-ax-muted",
   } as const;
   return (

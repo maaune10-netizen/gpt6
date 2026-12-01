@@ -2,7 +2,13 @@
 
 import * as React from "react";
 import { ArrowUp, Square, Mic, AudioLines, X, Paperclip } from "lucide-react";
-import type { Attachment, ToolDefinition, VoiceEngineState } from "@ai-experience/core";
+import type {
+  AppDefinition,
+  Attachment,
+  StorageProvider,
+  ToolDefinition,
+  VoiceEngineState,
+} from "@ai-experience/core";
 import { DEFAULT_SETTINGS } from "@ai-experience/core/types";
 import { createId, nowIso } from "@ai-experience/core/utils";
 import { Badge, Progress } from "@ai-experience/primitives/display";
@@ -18,6 +24,7 @@ export interface ComposerSubmitPayload {
   text: string;
   attachments: Attachment[];
   toolIds: string[];
+  appIds: string[];
 }
 
 export interface ChatComposerProps {
@@ -32,6 +39,12 @@ export interface ChatComposerProps {
   selectedToolIds?: string[];
   onSelectedToolIdsChange?: (ids: string[]) => void;
   tools?: ToolDefinition[];
+  /** Connected apps available to this composer. */
+  apps?: AppDefinition[];
+  selectedAppIds?: string[];
+  onSelectedAppIdsChange?: (ids: string[]) => void;
+  /** Storage override for standalone use; defaults to the experience provider. */
+  storage?: StorageProvider;
   placeholder?: string;
   disabled?: boolean;
   autoFocus?: boolean;
@@ -80,6 +93,10 @@ export function ChatComposer({
   selectedToolIds,
   onSelectedToolIdsChange,
   tools,
+  apps = [],
+  selectedAppIds,
+  onSelectedAppIdsChange,
+  storage: storageOverride,
   placeholder = "Message AI Experience",
   disabled = false,
   autoFocus = false,
@@ -105,12 +122,18 @@ export function ChatComposer({
   const text = value ?? internalText;
   const [internalAttachments, setInternalAttachments] = React.useState<Attachment[]>([]);
   const files = attachments ?? internalAttachments;
+  const filesRef = React.useRef(files);
+  filesRef.current = files;
   const [internalTools, setInternalTools] = React.useState<string[]>([]);
   const toolIds = selectedToolIds ?? internalTools;
+  const [internalAppIds, setInternalAppIds] = React.useState<string[]>([]);
+  const appIds = selectedAppIds ?? internalAppIds;
   const [dragging, setDragging] = React.useState(false);
   const dragDepth = React.useRef(0);
   const fileInputRef = React.useRef<HTMLInputElement>(null);
   const textareaRef = React.useRef<HTMLTextAreaElement>(null);
+  const fileSources = React.useRef(new Map<string, File>());
+  const uploadControllers = React.useRef(new Map<string, AbortController>());
 
   const availableTools = tools ?? experience?.tools.list() ?? [];
   const onSubmitRef = useLatest(onSubmit);
@@ -121,7 +144,8 @@ export function ChatComposer({
   };
 
   const setFiles = (next: Attachment[] | ((current: Attachment[]) => Attachment[])) => {
-    const resolved = typeof next === "function" ? next(files) : next;
+    const resolved = typeof next === "function" ? next(filesRef.current) : next;
+    filesRef.current = resolved;
     if (attachments === undefined) setInternalAttachments(resolved);
     onAttachmentsChange?.(resolved);
   };
@@ -129,6 +153,11 @@ export function ChatComposer({
   const setToolIds = (next: string[]) => {
     if (selectedToolIds === undefined) setInternalTools(next);
     onSelectedToolIdsChange?.(next);
+  };
+
+  const setAppIds = (next: string[]) => {
+    if (selectedAppIds === undefined) setInternalAppIds(next);
+    onSelectedAppIdsChange?.(next);
   };
 
   React.useEffect(() => {
@@ -144,6 +173,21 @@ export function ChatComposer({
   }, []);
 
   React.useLayoutEffect(resize, [text, resize]);
+
+  const removeFile = (id: string) => {
+    uploadControllers.current.get(id)?.abort();
+    uploadControllers.current.delete(id);
+    fileSources.current.delete(id);
+    setFiles((current) => current.filter((item) => item.id !== id));
+  };
+
+  const retryFile = (id: string) => {
+    const source = fileSources.current.get(id);
+    setFiles((current) => current.filter((item) => item.id !== id));
+    uploadControllers.current.delete(id);
+    fileSources.current.delete(id);
+    if (source) void uploadFiles([source]);
+  };
 
   const uploadFiles = async (incoming: File[]) => {
     if (!incoming.length) return;
@@ -178,9 +222,12 @@ export function ChatComposer({
         progress: 0,
         createdAt: nowIso(),
       };
-      setFiles([...files, draft]);
+      setFiles([...filesRef.current, draft]);
+      fileSources.current.set(id, file);
+      const controller = new AbortController();
+      uploadControllers.current.set(id, controller);
 
-      const storage = experience?.providers.storage;
+      const storage = storageOverride ?? experience?.providers.storage;
       try {
         if (!storage) {
           setFiles((current) =>
@@ -191,6 +238,7 @@ export function ChatComposer({
           continue;
         }
         const stored = await storage.upload(file, {
+          signal: controller.signal,
           onProgress: (progress) =>
             setFiles((current) =>
               current.map((item) => (item.id === id ? { ...item, progress } : item)),
@@ -210,22 +258,29 @@ export function ChatComposer({
           ),
         );
       } catch (error) {
+        const aborted = error instanceof DOMException && error.name === "AbortError";
         setFiles((current) =>
-          current.map((item) =>
-            item.id === id
-              ? {
-                  ...item,
-                  status: "error",
-                  error: error instanceof Error ? error.message : "Upload failed",
-                }
-              : item,
-          ),
+          aborted
+            ? current.filter((item) => item.id !== id)
+            : current.map((item) =>
+                item.id === id
+                  ? {
+                      ...item,
+                      status: "error",
+                      error: error instanceof Error ? error.message : "Upload failed",
+                    }
+                  : item,
+              ),
         );
-        toast({
-          title: `Could not upload ${file.name}`,
-          description: error instanceof Error ? error.message : undefined,
-          variant: "error",
-        });
+        if (!aborted) {
+          toast({
+            title: `Could not upload ${file.name}`,
+            description: error instanceof Error ? error.message : undefined,
+            variant: "error",
+          });
+        }
+      } finally {
+        uploadControllers.current.delete(id);
       }
     }
   };
@@ -243,16 +298,22 @@ export function ChatComposer({
       text: text.trim(),
       attachments: files.filter((file) => file.status === "ready"),
       toolIds,
+      appIds,
     };
     void onSubmitRef.current(payload);
     setText("");
     setFiles([]);
+    if (appIds.length) setAppIds([]);
   };
 
   const toggleTool = (toolId: string, enabled: boolean) => {
     setToolIds(
       enabled ? [...new Set([...toolIds, toolId])] : toolIds.filter((id) => id !== toolId),
     );
+  };
+
+  const toggleApp = (appId: string, enabled: boolean) => {
+    setAppIds(enabled ? [...new Set([...appIds, appId])] : appIds.filter((id) => id !== appId));
   };
 
   const dictation = voice.available.stt;
@@ -309,7 +370,7 @@ export function ChatComposer({
                     <button
                       type="button"
                       aria-label={`Remove ${file.name}`}
-                      onClick={() => setFiles(files.filter((item) => item.id !== file.id))}
+                      onClick={() => removeFile(file.id)}
                       className="absolute right-1 top-1 flex size-5 items-center justify-center rounded-full bg-black/70 text-white"
                     >
                       <X className="size-3" />
@@ -322,16 +383,56 @@ export function ChatComposer({
                     size={file.size}
                     url={file.url}
                     removing={file.status === "uploading"}
-                    onRemove={() => setFiles(files.filter((item) => item.id !== file.id))}
+                    onRemove={() => removeFile(file.id)}
                   />
                 )}
                 {file.status === "error" ? (
-                  <p role="alert" className="mt-1 max-w-[200px] text-[11px] text-ax-danger">
-                    {file.error ?? "Upload failed"}
-                  </p>
+                  <div className="mt-1 max-w-[200px]">
+                    <p role="alert" className="text-[11px] text-ax-danger-soft-fg">
+                      {file.error ?? "Upload failed"}
+                    </p>
+                    <div className="mt-1 flex items-center gap-2 text-[11px]">
+                      <button
+                        type="button"
+                        onClick={() => retryFile(file.id)}
+                        className="font-medium text-ax-link hover:underline"
+                      >
+                        Retry
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => removeFile(file.id)}
+                        className="text-ax-muted hover:text-ax-fg"
+                      >
+                        Remove
+                      </button>
+                    </div>
+                  </div>
                 ) : null}
               </div>
             ))}
+          </div>
+        ) : null}
+
+        {appIds.length > 0 ? (
+          <div className="flex flex-wrap gap-1.5 px-3 pt-2.5">
+            {appIds.map((id) => {
+              const app = apps.find((candidate) => candidate.id === id);
+              if (!app) return null;
+              return (
+                <Badge key={id} variant="accent" className="gap-1 py-1">
+                  {app.name}
+                  <button
+                    type="button"
+                    aria-label={`Turn off ${app.name}`}
+                    onClick={() => toggleApp(id, false)}
+                    className="rounded-full p-0.5 hover:bg-ax-surface-hover"
+                  >
+                    <X className="size-3" />
+                  </button>
+                </Badge>
+              );
+            })}
           </div>
         ) : null}
 
@@ -364,6 +465,9 @@ export function ChatComposer({
               selectedToolIds={toolIds}
               onToggleTool={toggleTool}
               onPickFiles={() => fileInputRef.current?.click()}
+              apps={apps}
+              selectedAppIds={appIds}
+              onToggleApp={toggleApp}
               disabled={disabled}
             />
           ) : (

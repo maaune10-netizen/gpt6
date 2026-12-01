@@ -13,6 +13,10 @@ All components are React 19 client components. Import paths use the published su
 | `RadioGroup`, `RadioGroupItem` | `controls` | arrow-key navigation | selected, focus, disabled |
 | `Switch` | `controls` | Radix, labelled by caller | on/off, focus, disabled |
 | `Slider` | `controls` | single thumb | focus, disabled |
+| `ButtonGroup` | `controls` | attached or spaced groups | focus-within |
+| `Toggle` | `controls` | `pressed`, `variant`, `size`; sets `aria-pressed` | pressed, hover, focus, disabled |
+| `ToggleGroup`, `ToggleGroupItem` | `controls` | single/multiple, controlled or uncontrolled, arrow-key roving focus | pressed, focus, disabled |
+| `SegmentedControl` | `controls` | single-choice options built on `ToggleGroup` | selected, focus, disabled |
 | `Select*` | `menu` | trigger/content/item/label/separator | open, focus, disabled |
 | `DropdownMenu*` | `menu` | item, checkbox item, radio item, submenu, label, separator, shortcut | open, focus, disabled, destructive |
 | `ContextMenu*` | `menu` | same anatomy for right click | open, focus, disabled |
@@ -22,6 +26,7 @@ All components are React 19 client components. Import paths use the published su
 | `ConfirmDialog` | `dialog` | title, description, destructive confirm | open |
 | `AlertDialog*` | `dialog` | Radix alert dialog | open |
 | `Sheet` | `dialog` | side `left/right/bottom`, used for mobile nav | open |
+| `Drawer` | `dialog` | labelled side drawer, sm/md/lg, description and footer | open, scroll, focus trap, escape |
 | `Tabs*`, `Accordion*`, `Collapsible*` | `display` | Radix semantics | open/active, focus |
 | `Avatar*` | `display` | image + fallback | fallback |
 | `Badge` | `display` | default/accent/success/warning/danger/outline | — |
@@ -45,8 +50,8 @@ All components are React 19 client components. Import paths use the published su
 | `ChatMessage` | `message` | User/assistant/tool messages, markdown, rich blocks, actions, feedback, branch controls, edit, error retry | rich renderer |
 | `WelcomeScreen` | root barrel | Empty conversation with suggestions | primitives |
 | `ModelSelector` | root barrel | Registry-driven model menu with reasoning submenu | primitives |
-| `ChatComposer` | `composer` | Textarea, attachments, drag/drop/paste, tools, dictation, send/stop, drafts | primitives, core |
-| `PlusMenu` | root barrel | Registry-driven tool picker | primitives |
+| `ChatComposer` | `composer` | Textarea, attachments (progress/cancel/retry), drag/drop/paste, tools, connected-app picker, dictation, send/stop, drafts, optional standalone `storage` | primitives, core |
+| `PlusMenu` | root barrel | Registry-driven tool picker + connected-app section | primitives |
 | `RichContent` | `rich-content` | RCP renderer with custom block registry | primitives, core schema |
 | `Markdown` | `markdown` | GFM, math (KaTeX), code highlighting, links | react-markdown |
 | `CodeBlock` | root barrel | Copy button, language/filename, theme-aware tokens | primitives |
@@ -57,7 +62,7 @@ All components are React 19 client components. Import paths use the published su
 | `ProjectsPage` | `projects` | Project grid, menus, empty state | engines |
 | `ProjectView` | root barrel | Instructions, files, chats, share, delete | engines |
 | `AppsPage` | `apps` | Directory, search, connect/disconnect, details, permissions | app engine |
-| `ImagesPage` | `images` | Prompt, styles, gallery, lightbox, regenerate, download, delete | image engine |
+| `ImagesPage` | `images` | Prompt, styles, reference uploads, gallery, lightbox, per-image menu, regenerate, download, delete | image engine |
 | `SettingsPage` | `settings` | 9 sections with behavioural controls | settings store |
 | `SearchDialog` | `search` | ⌘K, debounced local/provider search, keyboard navigation | search provider |
 | `VoicePanel` | `voice` | Orb, status, transcript, mute, interrupt, end | voice engine |

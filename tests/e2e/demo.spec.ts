@@ -62,8 +62,17 @@ test("tool selection runs a tool and feeds the result back", async ({ page }) =>
   await expect(page.getByText(/tool result/i)).toBeVisible();
 });
 
-test("images page generates and deletes an image", async ({ page }) => {
+test("images page accepts references, generates and deletes via the menu", async ({ page }) => {
   await page.goto("/images");
+  await page.getByLabel("Reference images").setInputFiles({
+    name: "reference.png",
+    mimeType: "image/png",
+    buffer: Buffer.from(
+      "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==",
+      "base64",
+    ),
+  });
+  await expect(page.getByRole("img", { name: "reference.png" })).toBeVisible();
   await page
     .getByPlaceholder("A cinematic photo of a lighthouse at dusk")
     .fill("A calm ocean at sunrise");
@@ -71,7 +80,8 @@ test("images page generates and deletes an image", async ({ page }) => {
   await expect(page.getByRole("img", { name: /A calm ocean at sunrise/ }).first()).toBeVisible({
     timeout: 20_000,
   });
-  await page.getByRole("button", { name: "Delete image" }).click();
+  await page.getByRole("button", { name: /Options for A calm ocean at sunrise/ }).click();
+  await page.getByRole("menuitem", { name: "Delete", exact: true }).click();
   await expect(page.getByText("No images yet")).toBeVisible();
 });
 
