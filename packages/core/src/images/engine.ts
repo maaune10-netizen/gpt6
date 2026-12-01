@@ -175,6 +175,33 @@ export class ImageEngine {
     this.commit();
   };
 
+  /** Stores a client-rendered edit as a new generation, leaving the source intact. */
+  addEdited = (sourceId: string, url: string): ImageGeneration | undefined => {
+    const source = this.store.getState().generations[sourceId];
+    if (!source) return undefined;
+    const timestamp = this.now();
+    const generation: ImageGeneration = {
+      id: this.id("img"),
+      prompt: `${source.prompt} (edited)`,
+      status: "complete",
+      images: [{ id: this.id("image"), url }],
+      createdAt: timestamp,
+      updatedAt: timestamp,
+      conversationId: source.conversationId,
+      modelId: source.modelId,
+      meta: { ...source.meta, editedFrom: source.id },
+    };
+    this.store.setState((prev) => ({
+      ...prev,
+      generations: { ...prev.generations, [generation.id]: generation },
+      order: [generation.id, ...prev.order],
+      activeId: generation.id,
+      error: null,
+    }));
+    this.commit();
+    return generation;
+  };
+
   select = (id: string | null): void => {
     this.store.setState((prev) => ({ ...prev, activeId: id }));
   };

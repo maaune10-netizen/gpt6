@@ -17,7 +17,7 @@ Honest inventory of what is missing, limited, or unverified. Nothing here is sil
 8. **Sharing is local-only.** The demo's `ShareProvider` writes tokens to `localStorage`; links work only in the same browser and are labelled as such. No public backend.
 9. **App OAuth not implemented.** `ApplicationsProvider` is an interface. Connect is disabled without it and never faked. Permissions are displayed, not enforced.
 10. **Realtime voice** needs a provider; only browser dictation/TTS are wired. The orb shows states, but no audio session was tested with a realtime provider.
-11. **Image editing/inpainting** is not implemented; reference-image uploads, generation, gallery, regenerate, download and delete are.
+11. **Inpainting/masking** is not implemented; rotate/flip editing with save-as-copy, reference uploads, generation, gallery, regenerate, download and delete are.
 12. **Storage resume-after-reload** is not implemented; the composer exposes progress, cancel (AbortSignal), retry, previews and removal.
 13. **Memory** has a provider contract, demo adapter, settings UI and conditional prompt injection, but no automatic extraction from conversations; memories are added manually.
 14. **Notifications** are in-app toasts only; no push/email.

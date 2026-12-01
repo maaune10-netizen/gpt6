@@ -348,3 +348,22 @@ test("composer exposes model reasoning levels", async ({ page }) => {
   await composer.press("Enter");
   await expect(page.getByText("Here is a concise answer.")).toBeVisible();
 });
+
+test("edits a generated image into a saved copy", async ({ page }) => {
+  await page.goto("/images");
+  await page
+    .getByPlaceholder("A cinematic photo of a lighthouse at dusk")
+    .fill("Editable landscape");
+  await page.getByRole("button", { name: "Generate" }).click();
+  await expect(page.getByRole("img", { name: /Editable landscape/ }).first()).toBeVisible({
+    timeout: 20_000,
+  });
+  await page.getByRole("button", { name: /Options for Editable landscape/ }).click();
+  await page.getByRole("menuitem", { name: "Edit", exact: true }).click();
+  const dialog = page.getByRole("dialog");
+  await expect(dialog).toContainText("Edit image");
+  await dialog.getByRole("button", { name: "Rotate right" }).click();
+  await dialog.getByRole("button", { name: "Save copy" }).click();
+  await expect(page.getByText("Edited copy saved", { exact: true })).toBeVisible();
+  await expect(page.getByText(/\(edited\)/).first()).toBeVisible();
+});

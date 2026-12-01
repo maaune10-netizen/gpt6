@@ -12,6 +12,7 @@ import { useToast } from "@ai-experience/primitives/toast";
 import { useEngineState, useExperience } from "../hooks";
 import { Lightbox } from "../rich/renderer";
 import { MenuRenderer } from "../menus/menu-renderer";
+import { ImageEditorDialog } from "./image-editor";
 
 const STYLES = ["Photo", "Illustration", "3D", "Minimal", "Watercolor"];
 
@@ -23,6 +24,7 @@ export function ImagesPage() {
   const [style, setStyle] = React.useState(STYLES[0]!);
   const [lightbox, setLightbox] = React.useState<string | null>(null);
   const [references, setReferences] = React.useState<Attachment[]>([]);
+  const [editing, setEditing] = React.useState<ImageGeneration | null>(null);
   const referenceInput = React.useRef<HTMLInputElement>(null);
 
   const addReferences = (files: File[]) => {
@@ -91,6 +93,13 @@ export function ImagesPage() {
           void navigator.clipboard?.writeText(url).catch(() => undefined);
           toast({ title: "Image link copied" });
         },
+      },
+      {
+        id: "edit",
+        label: "Edit",
+        icon: "pencil",
+        disabled: !url,
+        onSelect: () => setEditing(generation),
       },
       {
         id: "regenerate",
@@ -300,6 +309,16 @@ export function ImagesPage() {
         onOpenChange={() => setLightbox(null)}
         src={lightbox ?? ""}
         alt="Generated image"
+      />
+      <ImageEditorDialog
+        generation={editing}
+        onOpenChange={(open) => !open && setEditing(null)}
+        onSave={(url) => {
+          if (!editing) return;
+          experience.images.addEdited(editing.id, url);
+          setEditing(null);
+          toast({ title: "Edited copy saved" });
+        }}
       />
     </div>
   );

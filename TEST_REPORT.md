@@ -10,10 +10,10 @@ pnpm test   # turbo: vitest in core, adapters, react, plus no-test packages
 
 | Suite | Files | Tests | Result |
 | --- | --- | --- | --- |
-| `@ai-experience/core` | 5 | 36 | PASS |
+| `@ai-experience/core` | 5 | 37 | PASS |
 | `@ai-experience/adapters` | 1 | 11 | PASS |
 | `@ai-experience/react` (jsdom) | 1 | 13 | PASS |
-| **Total** | **7** | **60** | **PASS** |
+| **Total** | **7** | **61** | **PASS** |
 
 Coverage by behaviour (not line coverage):
 
@@ -54,7 +54,7 @@ pnpm build       # 9 tasks successful
 pnpm test:e2e
 ```
 
-**34 passed (~79 s)** across five projects:
+**35 passed (~82 s)** across five projects:
 
 | Project | Test | Verified |
 | --- | --- | --- |
@@ -85,6 +85,7 @@ pnpm test:e2e
 | demo | project file text extraction | Uploaded text persisted as `content` for prompt excerpts |
 | demo | command palette | ⌘K commands visible; Temporary chat opens from the palette |
 | demo | composer reasoning levels | Auto → Deep selected inline; message still streams |
+| demo | image edit copy | Rotate + Save copy creates an `(edited)` generation, source intact |
 | a11y | welcome axe scan | Zero serious/critical WCAG 2 A/AA violations |
 | a11y | conversation + settings axe scan | Zero serious/critical violations |
 | mobile | sheet navigation + send | Pixel 7 viewport, sheet open/close, message send, transcript |

@@ -161,6 +161,23 @@ describe("image engine", () => {
     expect(failed.error).toContain("quota");
   });
 
+  it("stores an edited copy without mutating the source", async () => {
+    const images = new ImageEngine({
+      provider: {
+        id: "fake",
+        generate: async () => [{ id: "1", url: "data:image/png;base64,AA" }],
+      },
+      persist: () => undefined,
+    });
+    const source = await images.generate({ prompt: "ocean" });
+    const edited = images.addEdited(source.id, "data:image/png;base64,BB");
+    expect(edited?.status).toBe("complete");
+    expect(edited?.images[0]?.url).toContain("BB");
+    expect(edited?.meta?.editedFrom).toBe(source.id);
+    expect(images.getState().order[0]).toBe(edited?.id);
+    expect(images.getState().generations[source.id]?.images[0]?.url).toContain("AA");
+  });
+
   it("reports a missing provider instead of faking success", async () => {
     const images = new ImageEngine();
     const generation = await images.generate({ prompt: "ocean" });
