@@ -26,6 +26,7 @@ jobs:
       - run: pnpm lint
       - run: pnpm typecheck
       - run: pnpm test
+      - run: pnpm validate:exports
       - run: pnpm build
       - run: pnpm exec playwright install --with-deps chromium
       - run: pnpm test:e2e
@@ -37,3 +38,4 @@ jobs:
             test-results
             playwright-report
           retention-days: 7
+          if-no-files-found: ignore

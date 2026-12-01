@@ -24,7 +24,7 @@ Scope: library systems as a whole plus the demo app. “Verified” means an aut
 | # | Dimension | Result | Evidence |
 | --- | --- | --- | --- |
 | 11 | Breakpoints | PASS | Tailwind sm/md/lg; sidebar hides below md, sheet navigation |
-| 12 | Responsive & zoom | PARTIAL | Fluid widths and max-heights; tested at 390 and 1280; browser zoom not explicitly tested |
+| 12 | Responsive & zoom | PARTIAL | Fluid widths and max-heights; e2e checks six widths (360–1920); browser zoom not explicitly tested |
 | 13 | Dynamic sizing | PASS | Composer auto-resize, transcript content width, image max heights |
 | 14 | Overflow | PASS | Scroll areas, `min-w-0` + truncation, code/table horizontal scroll, dialog max height |
 | 15 | Positioning | PASS | Sticky headers, fixed overlays/portals, anchored menus, safe-area padding |
@@ -51,7 +51,7 @@ Scope: library systems as a whole plus the demo app. “Verified” means an aut
 | 26 | Component anatomy | PASS | Documented in COMPONENT_REGISTRY; composed from primitives |
 | 27 | Variants | PASS | Buttons 6×4, badges 6, dialogs 3 sizes, sheets 3 sides, message roles |
 | 28 | Loading states | PASS | Spinners, skeletons, upload progress, streaming dots/caret, image placeholders |
-| 29 | Empty states | PASS | Sidebar, projects, images, apps, search, settings lists |
+| 29 | Empty states | PASS | Sidebar, projects, images, apps, search, archive, settings lists |
 | 30 | Error states | PASS | Inline generation error + retry, toast errors, not-configured notices, upload errors |
 | 31 | Disabled states | PASS | Composer send, model selector during streaming, provider-less actions |
 | 32 | Overlays | PASS | Dialogs, sheets, dropdowns, context menus, popovers, tooltips, toasts; portals and z-index tokens |
@@ -75,7 +75,7 @@ Scope: library systems as a whole plus the demo app. “Verified” means an aut
 | --- | --- | --- |
 | Visual parity | BLOCKED | Reference page returns Cloudflare “Just a moment…”, no authenticated session available |
 | Interaction parity | PARTIAL | Implemented from the documented feature inventory; verified against our test suite, not the live reference |
-| Functional coverage | PASS | Core 32, adapters 9, components 9, e2e 13 (incl. 2 axe) |
+| Functional coverage | PASS | Core 32, adapters 9, components 9, e2e 21 (incl. 2 axe, 6 widths, RTL) |
 | Reusability | PASS | Clean external project install, subpath imports, example app |
 | Documentation | PASS | This repository’s docs set |
 | Accessibility | PARTIAL | Automated axe only; no manual screen-reader session |

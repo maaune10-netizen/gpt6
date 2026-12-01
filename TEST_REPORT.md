@@ -54,7 +54,7 @@ pnpm build       # 9 tasks successful
 pnpm test:e2e
 ```
 
-**13 passed (26–34 s)** across four projects:
+**21 passed (~44 s)** across five projects:
 
 | Project | Test | Verified |
 | --- | --- | --- |
@@ -65,6 +65,9 @@ pnpm test:e2e
 | demo | tool selection runs a tool | Plus menu, tool chip, tool-call loop, tool result message |
 | demo | images generate and delete | Prompt, demo provider, gallery image, delete → empty state |
 | demo | share link read-only view | Share provider, clipboard toast, token, `/share/:token`, read-only transcript |
+| demo | archive → list → restore | Menu archive, `/archived`, restore, sidebar restore |
+| responsive | six widths (360/390/768/1024/1440/1920) | No horizontal overflow, composer visible, sidebar breakpoint |
+| responsive | Arabic RTL + reload | Language select, `dir=rtl`, persistence, no overflow |
 | docs | pages render | Overview, composer page, rich content page |
 | docs | live composer streams | Engine + deterministic provider inside docs |
 | docs | theme lab applies overrides | Colour input and live preview |
@@ -72,7 +75,7 @@ pnpm test:e2e
 | a11y | conversation + settings axe scan | Zero serious/critical violations |
 | mobile | sheet navigation + send | Pixel 7 viewport, sheet open/close, message send, transcript |
 
-Screenshots from the same build are in `docs/evidence/`. No console or page errors were observed in the final screenshot run (hydration mismatch found earlier was fixed by deferring path synchronisation until after hydration).
+Screenshots from the same build are in `docs/evidence/`. Package export validation (`pnpm validate:exports`) checks all 40 published subpaths and their types. No console or page errors were observed in the final screenshot run (hydration mismatch found earlier was fixed by deferring path synchronisation until after hydration).
 
 ## Clean external project
 

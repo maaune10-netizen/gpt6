@@ -31,6 +31,11 @@ export default defineConfig({
       use: { ...devices["Desktop Chrome"], baseURL: DEMO },
     },
     {
+      name: "responsive",
+      testMatch: /responsive\.spec\.ts/,
+      use: { ...devices["Desktop Chrome"], baseURL: DEMO },
+    },
+    {
       name: "mobile",
       testMatch: /mobile\.spec\.ts/,
       use: { ...devices["Pixel 7"], baseURL: DEMO },

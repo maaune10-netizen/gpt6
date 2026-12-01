@@ -5,6 +5,7 @@ export type Route =
   | { name: "projects" }
   | { name: "project"; projectId: string }
   | { name: "settings"; section: string }
+  | { name: "archived" }
   | { name: "shared"; token: string };
 
 export function parsePath(path: string): Route {
@@ -19,6 +20,7 @@ export function parsePath(path: string): Route {
     return parts[1] ? { name: "project", projectId: parts[1] } : { name: "projects" };
   }
   if (parts[0] === "settings") return { name: "settings", section: parts[1] ?? "general" };
+  if (parts[0] === "archived") return { name: "archived" };
   if (parts[0] === "share" && parts[1]) return { name: "shared", token: parts[1] };
   return { name: "chat" };
 }
@@ -34,5 +36,6 @@ export const routes = {
   projects: () => "/projects",
   project: (id: string) => `/projects/${id}`,
   settings: (section = "general") => `/settings/${section}`,
+  archived: () => "/archived",
   shared: (token: string) => `/share/${token}`,
 } as const;

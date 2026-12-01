@@ -8,6 +8,7 @@ export * from "./shell/sidebar-nav";
 export * from "./chat/chat-view";
 export * from "./chat/message";
 export * from "./chat/shared-view";
+export * from "./chat/archived-page";
 export * from "./chat/welcome";
 export * from "./chat/model-selector";
 export * from "./composer/composer";

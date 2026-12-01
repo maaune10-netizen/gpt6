@@ -29,6 +29,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@ai-experience/primitives/menu";
+import { ConfirmDialog } from "@ai-experience/primitives/dialog";
 import { cn } from "@ai-experience/primitives/utils";
 import { useToast } from "@ai-experience/primitives/toast";
 import { useEngineState, useExperience } from "../hooks";
@@ -60,6 +61,7 @@ export function SettingsPage({ section = "general" }: SettingsPageProps) {
   const profile = useEngineState(experience);
   const { navigate, setTheme } = useExperienceUi();
   const { toast } = useToast();
+  const [confirmDeleteAll, setConfirmDeleteAll] = React.useState(false);
   const active = (SECTIONS.find((item) => item.id === section)?.id ?? "general") as SectionId;
 
   const archived = chat.order
@@ -491,13 +493,7 @@ export function SettingsPage({ section = "general" }: SettingsPageProps) {
                 </Button>
               </Row>
               <Row label="Delete all conversations" description="Irreversible.">
-                <Button
-                  variant="danger"
-                  onClick={() => {
-                    for (const id of chat.order) experience.chat.removeConversation(id);
-                    toast({ title: "All conversations deleted" });
-                  }}
-                >
+                <Button variant="danger" onClick={() => setConfirmDeleteAll(true)}>
                   Delete all
                 </Button>
               </Row>
@@ -547,6 +543,20 @@ export function SettingsPage({ section = "general" }: SettingsPageProps) {
           ) : null}
         </div>
       </div>
+
+      <ConfirmDialog
+        open={confirmDeleteAll}
+        onOpenChange={setConfirmDeleteAll}
+        title="Delete all conversations?"
+        description="Every chat, including archived and project chats, will be removed. Projects and settings are kept."
+        confirmLabel="Delete everything"
+        destructive
+        onConfirm={() => {
+          for (const id of chat.order) experience.chat.removeConversation(id);
+          setConfirmDeleteAll(false);
+          toast({ title: "All conversations deleted" });
+        }}
+      />
     </div>
   );
 }

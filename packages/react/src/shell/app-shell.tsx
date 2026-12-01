@@ -7,6 +7,7 @@ import { parsePath } from "../routes";
 import { ChatSidebar } from "./sidebar";
 import { ChatView } from "../chat/chat-view";
 import { SharedView } from "../chat/shared-view";
+import { ArchivedPage } from "../chat/archived-page";
 import { ImagesPage } from "../images/images-page";
 import { AppsPage } from "../apps/apps-page";
 import { ProjectsPage } from "../projects/projects-page";
@@ -72,6 +73,8 @@ export function AppShell({ className }: AppShellProps) {
         );
       case "shared":
         return <SharedView token={route.token} />;
+      case "archived":
+        return <ArchivedPage />;
       default:
         return (
           <ChatView

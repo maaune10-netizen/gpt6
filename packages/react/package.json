@@ -132,6 +132,8 @@
     "typescript": "5.9.3",
     "vitest": "3.2.7",
     "postcss-import": "16.1.1",
-    "@vitejs/plugin-react": "5.0.4"
+    "@vitejs/plugin-react": "5.0.4",
+    "react": "19.1.10",
+    "react-dom": "19.1.10"
   }
 }

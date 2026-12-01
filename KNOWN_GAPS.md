@@ -27,19 +27,17 @@ Honest inventory of what is missing, limited, or unverified. Nothing here is sil
 
 16. **Rich content:** Mermaid renders as source (no runtime), no maps, no editable document/canvas, no image carousel virtualization. Custom blocks require a renderer or show a labelled fallback.
 17. **Apps/tools:** tool picker shows “Requires host integration” for tools without an executor; only `web_search` and `image_generation` have demo executors.
-18. **Archive:** archived chats are restored from Settings; there is no archive page in the sidebar.
-19. **Bulk delete** (“Delete all conversations”) has no confirmation dialog.
-20. **Project sharing** shows a not-configured toast; project files are referenced by name in context, not parsed or embedded.
-21. **i18n:** direction and Arabic demo strings exist; there is no complete translation catalogue for all UI strings.
-22. **Settings persistence of sidebar state:** collapse state is session-local.
-23. **No drag reorder** for chats or projects.
-24. **No onboarding, upgrade, custom GPTs, tasks, automations, temporary-chat toggle, agents runtime.**
-25. **Search** is local by default; no project-content search beyond conversation text and titles.
+18. **Project sharing** shows a not-configured toast; project files are referenced by name in context, not parsed or embedded.
+19. **i18n:** direction and Arabic demo strings exist; there is no complete translation catalogue for all UI strings.
+20. **Settings persistence of sidebar state:** collapse state is session-local.
+21. **No drag reorder** for chats or projects.
+22. **No onboarding, upgrade, custom GPTs, tasks, automations, temporary-chat toggle, agents runtime.**
+23. **Search** is local by default; no project-content search beyond conversation text and titles.
 
 ## Packaging and docs
 
-26. Packages are **not published** to npm (explicitly out of scope). The CLI defaults to `^0.1.0` registry specs; local tarball mode is required until publishing.
-27. The CLI writes example files; it does not rewrite user components or perform codemods.
-28. Documentation is a Next.js app; no versioned docs site or search index.
-29. No Storybook (playground substitutes). The playground documents selected components in depth; it does not yet render every variant/state of all 30 primitives or expose a props explorer.
-30. Full-experience bundle is ~400 KB gzip because of markdown/KaTeX/highlighting; consumers can use subpaths or lazy-load systems. No library-level code splitting is imposed.
+24. Packages are **not published** to npm (explicitly out of scope). The CLI defaults to `^0.1.0` registry specs; local tarball mode is required until publishing.
+25. The CLI writes example files; it does not rewrite user components or perform codemods.
+26. Documentation is a Next.js app; no versioned docs site or search index.
+27. No Storybook (playground substitutes). The playground documents selected components in depth; it does not yet render every variant/state of all 30 primitives or expose a props explorer.
+28. Full-experience bundle is ~400 KB gzip because of markdown/KaTeX/highlighting; consumers can use subpaths or lazy-load systems. No library-level code splitting is imposed.

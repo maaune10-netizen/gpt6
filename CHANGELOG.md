@@ -10,18 +10,20 @@ Initial unreleased build.
 - Design tokens (light/dark, typography, spacing, radius, shadows, motion, z-index) and Tailwind preset.
 - 30+ accessible primitives built on Radix UI with subpath exports.
 - Headless engines: chat (streaming, abort, regenerate, branches, tools, persistence), projects, images, apps, voice, settings, search, registries.
+- Archived chats page with restore/permanent delete and a confirmed “delete all”.
 - Read-only shared conversation view (`/share/:token`) resolved through a ShareProvider.
 - Rich Content Protocol with Zod validation and 16 block types plus recursive collapsible/tool-result blocks.
 - Experience layer: `AIExperience`, shell, sidebar, composer (attachments, tools, dictation, RTL), message UI, model selector, projects, apps, images, voice, search, settings.
 - Provider interfaces and adapters: local storage, demo LLM, OpenAI-compatible SSE, browser STT/TTS, demo images.
 - CLI: `init`, `add`, `list`, `doctor`, dependency resolution, local tarball mode.
 - Documentation set and Playwright/Vitest suites.
+- `validate:exports` package export checker (40 exports).
 - Demo server proxy route for OpenAI-compatible providers (keys stay server-side).
 
 ### Verified
 
 - 50 unit/component tests (core 32, adapters 9, react 9).
-- 13 Playwright tests: functional, persistence, tools, images, sharing, docs, mobile, two axe scans.
+- 21 Playwright tests: functional, persistence, tools, images, sharing, archive restore, docs, mobile, six widths, RTL, two axe scans.
 - Clean external project: CLI init/add, standalone and full imports, typecheck, Vite build, preview smoke.
 - Lint, typecheck and production builds for all 14 workspace tasks.
 

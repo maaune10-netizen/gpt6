@@ -41,6 +41,7 @@ All components are React 19 client components. Import paths use the published su
 | `SidebarNav`, `NewChatButton`, `SidebarToggle` | `sidebar` | Sidebar sub-surfaces | primitives |
 | `ChatView` | `chat` | Conversation header, model selector, transcript, composer, scroll-to-latest, share | composer, message |
 | `SharedView` | root barrel | Read-only `/share/:token` transcript resolved by `ShareProvider.resolveShared` |
+| `ArchivedPage` | root barrel | Archived chats list with restore and permanent delete |
 | `ChatMessage` | `message` | User/assistant/tool messages, markdown, rich blocks, actions, feedback, branch controls, edit, error retry | rich renderer |
 | `WelcomeScreen` | root barrel | Empty conversation with suggestions | primitives |
 | `ModelSelector` | root barrel | Registry-driven model menu with reasoning submenu | primitives |
@@ -79,4 +80,4 @@ All components are React 19 client components. Import paths use the published su
 
 - Core engines and protocols: 32 Vitest tests (`packages/core/test`).
 - Components: 9 Testing Library tests covering composer submit/stop/disabled, message markdown/copy/error/branches, rich block rendering, menu actions.
-- End-to-end: 13 Playwright tests covering chat, projects persistence, theme persistence, search, tools, images, docs playground, mobile, and axe checks.
+- End-to-end: 21 Playwright tests covering chat, projects persistence, theme persistence, search, tools, images, sharing, archive restore, docs playground, mobile, six responsive widths, RTL and axe checks.

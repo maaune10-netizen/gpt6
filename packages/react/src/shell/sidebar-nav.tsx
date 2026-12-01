@@ -1,11 +1,21 @@
 "use client";
 
 import * as React from "react";
-import { Images, LayoutGrid, PencilLine, Plus, Search, SquarePen, FolderPlus } from "lucide-react";
+import {
+  Archive,
+  Images,
+  LayoutGrid,
+  PencilLine,
+  Plus,
+  Search,
+  SquarePen,
+  FolderPlus,
+} from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { cn } from "@ai-experience/primitives/utils";
 import { useExperienceUi, type ExperienceFeatures } from "../provider";
 import { routes } from "../routes";
+import { useEngineState, useExperience } from "../hooks";
 
 export function NewChatButton({ onClick }: { onClick: () => void }) {
   return (
@@ -41,6 +51,8 @@ export function SidebarNav({
   onNewProject: () => void;
 }) {
   const { features, path } = useExperienceUi();
+  const experience = useExperience();
+  const settings = useEngineState(experience.settings);
 
   const entries: NavEntry[] = [
     { id: "images", label: "Images", icon: Images, path: routes.images(), feature: "images" },
@@ -52,6 +64,17 @@ export function SidebarNav({
       path: routes.projects(),
       feature: "projects",
     },
+    ...(settings.archivedChatsEnabled
+      ? [
+          {
+            id: "archived",
+            label: "Archived",
+            icon: Archive,
+            path: routes.archived(),
+            feature: "settings" as const,
+          },
+        ]
+      : []),
   ];
 
   return (

@@ -96,3 +96,22 @@ test("share link opens a read-only conversation", async ({ page }) => {
     page.getByRole("log", { name: "Shared conversation" }).getByText("Share this conversation"),
   ).toBeVisible();
 });
+
+test("archives, lists and restores a conversation", async ({ page }) => {
+  await page.goto("/");
+  const composer = page.getByRole("textbox", { name: "Message composer" });
+  await composer.fill("Archive this chat");
+  await composer.press("Enter");
+  await expect(page.getByText("Here is a concise answer.")).toBeVisible();
+
+  await page.getByRole("button", { name: "More options for Archive this chat" }).click();
+  await page.getByRole("menuitem", { name: "Archive" }).click();
+  await page.goto("/archived");
+  await expect(page.getByRole("heading", { name: "Archived chats" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Archive this chat", exact: true })).toBeVisible();
+
+  await page.getByRole("button", { name: "Restore Archive this chat" }).click();
+  await expect(page.getByText("No archived chats")).toBeVisible();
+  await page.goto("/");
+  await expect(page.getByRole("button", { name: "Archive this chat", exact: true })).toBeVisible();
+});
