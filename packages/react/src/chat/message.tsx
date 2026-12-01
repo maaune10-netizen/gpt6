@@ -99,6 +99,7 @@ export function ChatMessage({
   if (message.role === "user") {
     return (
       <div
+        data-ax-message
         className={cn(
           "mx-auto flex w-full max-w-[var(--ax-content-width)] justify-end px-4 py-2",
           className,

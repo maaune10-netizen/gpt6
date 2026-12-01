@@ -205,3 +205,57 @@ test("temporary chats are ephemeral and stay out of history", async ({ page }) =
   await expect(page).toHaveURL(url);
   await expect(page.getByText("Temporary secret")).toHaveCount(0);
 });
+
+test("long transcripts defer offscreen rendering", async ({ page }) => {
+  await page.addInitScript(() => {
+    const messages = Array.from({ length: 800 }, (_, index) => ({
+      id: `msg_${index}`,
+      conversationId: "conv_scale",
+      role: index % 2 === 0 ? "user" : "assistant",
+      content: `Message ${index}: a compact line used to validate long transcripts.`,
+      status: "complete",
+      parentId: index === 0 ? null : `msg_${index - 1}`,
+      createdAt: new Date(2026, 0, 1, 0, 0, index).toISOString(),
+      updatedAt: new Date(2026, 0, 1, 0, 0, index).toISOString(),
+    }));
+    window.localStorage.setItem(
+      "ai-experience-demo:v1",
+      JSON.stringify({
+        version: 1,
+        conversations: {
+          conv_scale: {
+            id: "conv_scale",
+            title: "Scale test",
+            createdAt: messages[0].createdAt,
+            updatedAt: messages.at(-1).updatedAt,
+            messages,
+            activeLeafId: "msg_799",
+          },
+        },
+        conversationOrder: ["conv_scale"],
+        projects: {},
+        projectOrder: [],
+        images: [],
+      }),
+    );
+  });
+  await page.goto("/c/conv_scale");
+  const log = page.getByRole("log", { name: "Conversation" });
+  await expect(log.getByText("Message 0:", { exact: false })).toBeAttached();
+  const metrics = await page.evaluate(() => {
+    const rows = [...document.querySelectorAll("[data-ax-message]")];
+    const style = rows[0] ? getComputedStyle(rows[0]) : null;
+    const scroller = document.querySelector('[aria-label="Conversation"]');
+    return {
+      rows: rows.length,
+      contentVisibility: style?.contentVisibility,
+      scrollHeight: scroller?.scrollHeight ?? 0,
+    };
+  });
+  expect(metrics.rows).toBeGreaterThan(300);
+  expect(metrics.contentVisibility).toBe("auto");
+  expect(metrics.scrollHeight).toBeGreaterThan(50_000);
+  const last = log.getByText("Message 799:", { exact: false });
+  await last.scrollIntoViewIfNeeded();
+  await expect(last).toBeVisible();
+});

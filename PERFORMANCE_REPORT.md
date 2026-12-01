@@ -45,10 +45,14 @@ The demo/docs include all systems and the deterministic provider; they are showc
 | Composer send → first rendered assistant text (offline provider) | 74 ms | Deterministic provider, not a model round trip |
 | Theme switch → `html.dark` | < 100 ms | Playwright assertion timing |
 | Streamed answer completion (demo, ~30 tokens) | ~1.5 s | 16 ms artificial chunk delay |
+| Seeded 800-message transcript: DOMContentLoaded | 164 ms | Local Next server, Chromium, localStorage seed |
+| Seeded 800-message transcript: load event | 276 ms | Same run; transcript text visible at ~1.9 s cold |
+| Seeded 800-message transcript: DOM size | 19,771 nodes | 400 user rows carry `data-ax-message`; assistant rows share the wrapper class |
 
 ## Rendering characteristics
 
 - Chat transcript renders only the active branch (`messagePath`), so regeneration does not duplicate DOM.
+- Offscreen messages use `content-visibility: auto` with `contain-intrinsic-size: auto 120px`; an 800-message transcript had a 107,956 px scroll height and deferred offscreen paint. This reduces rendering cost, not DOM node count.
 - Streaming updates are throttled to ~30 fps; state updates do not copy message content beyond the updated message.
 - Engine subscriptions use `useSyncExternalStore`; components select whole engine snapshots (no per-field selectors yet). This is fine at current scale but is the first thing to refine for very large conversations.
 - Images use `loading="lazy"` and CSS object-fit; attachments use object URLs and are revoked by the browser on unload.
@@ -58,7 +62,7 @@ The demo/docs include all systems and the deterministic provider; they are showc
 ## Not measured
 
 - Lighthouse scores, INP/CLS field data, memory profiling.
-- 1,000+ message conversations and 5,000+ sidebar entries (no virtualization yet; see KNOWN_GAPS).
+- 1,000+ message conversations and 5,000+ sidebar entries (no full virtualization; `content-visibility` is the current bound).
 - Mobile hardware performance.
 - Bundle cost of each individual system (only composer vs full measured).
 

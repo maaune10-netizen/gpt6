@@ -265,6 +265,7 @@ export function ChatView({
                 <ChatMessage
                   key={message.id}
                   message={message}
+                  className="[content-visibility:auto] [contain-intrinsic-size:auto_120px]"
                   isLast={index === messages.length - 1}
                   streaming={Boolean(streamingState)}
                   branch={

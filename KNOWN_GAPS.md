@@ -9,7 +9,7 @@ Honest inventory of what is missing, limited, or unverified. Nothing here is sil
 3. **No manual screen-reader audit.** Automated axe checks cover welcome, conversation and settings (WCAG 2 A/AA tags) with zero serious/critical issues, but VoiceOver/NVDA flows were not driven.
 4. **Chromium only.** Playwright projects use Chromium (desktop + Pixel 7). Firefox/WebKit are not in CI.
 5. **Network edge cases not automated.** Offline mode, slow 3G, request timeouts and retry backoff are implemented/represented in engine error paths but not exercised by an automated network-condition test.
-6. **Scale not tested.** No virtualization; conversations with thousands of messages or sidebar entries were not benchmarked. The current implementation renders the visible path only, which bounds message count per conversation but not the history list.
+6. **Scale partially tested.** An 800-message transcript is covered by an automated test and measured (`content-visibility: auto`, ~19.8k DOM nodes); there is no full virtualization, and thousands of sidebar entries remain unbenchmarked.
 
 ## Provider-dependent
 
