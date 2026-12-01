@@ -33,11 +33,12 @@ Initial unreleased build.
 - Three-dot menus for apps (details, docs, copy id) and project files (open, download, copy name, remove).
 - Project text/markdown/JSON files are read on upload (8,000-char cap) and injected as `<file>` excerpts into the chat system prompt.
 - ⌘K palette now combines commands (new/temporary chat, Images, Apps, Projects, Settings, Archived, theme) with chat search and unified arrow/Enter navigation.
+- Composer reasoning selector: the active model’s reasoning levels are chosen inline; the header model menu keeps model selection only.
 
 ### Verified
 
 - 60 unit/component tests (core 36, adapters 11, react 13).
-- 33 Playwright tests: functional, persistence, tools, images with references/menu, sharing, archive restore, memory, cross-tab, docs, button contrast in both themes, drawer/segmented controls, mobile, six widths, RTL, two axe scans.
+- 34 Playwright tests: functional, persistence, tools, images with references/menu, sharing, archive restore, memory, cross-tab, docs, button contrast in both themes, drawer/segmented controls, mobile, six widths, RTL, two axe scans.
 - Clean external project: CLI init/add, standalone and full imports, typecheck, Vite build, preview smoke.
 - Lint, typecheck and production builds for all 14 workspace tasks.
 

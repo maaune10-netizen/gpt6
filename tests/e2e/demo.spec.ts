@@ -337,3 +337,14 @@ test("command palette opens a temporary chat", async ({ page }) => {
   await expect(page.getByText("Temporary", { exact: true })).toBeVisible();
   await expect(page).toHaveURL(/\/c\/conv_/);
 });
+
+test("composer exposes model reasoning levels", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "Reasoning: Auto" }).click();
+  await page.getByRole("menuitem", { name: /Deep/ }).click();
+  await expect(page.getByRole("button", { name: "Reasoning: Deep" })).toBeVisible();
+  const composer = page.getByRole("textbox", { name: "Message composer" });
+  await composer.fill("Reason carefully");
+  await composer.press("Enter");
+  await expect(page.getByText("Here is a concise answer.")).toBeVisible();
+});

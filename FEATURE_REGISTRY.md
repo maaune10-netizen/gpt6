@@ -12,7 +12,7 @@ Status meanings: **PASS** = implemented, exercised by automated tests in this re
 | F-8.3 | Three-dot menus | PASS | Conversation/project/message menus built from `MenuItem[]`, shared by dropdown and right-click renderers; keyboard + escape handled by Radix |
 | F-8.3a | Menu variants per context | PASS | Conversation, project, project-file, message, image and app menus; shared `MenuRenderer` handles outside-click, Escape and keyboard |
 | F-8.4 | New chat experience | PASS | Welcome screen, suggestions, send creates conversation, URL updates, title derivation, history insertion, draft clear |
-| F-8.5 | Message composer | PASS | Auto-resize, send/stop, Enter/Shift+Enter, paste, drag & drop, upload progress/errors/cancel/retry, previews, remove, tool chips, connected-app picker, dictation, RTL, mobile, disabled |
+| F-8.5 | Message composer | PASS | Auto-resize, send/stop, Enter/Shift+Enter, paste, drag & drop, upload progress/errors/cancel/retry, previews, remove, tool chips, connected-app picker, reasoning-level selector, dictation, RTL, mobile, disabled |
 | F-8.5a | Draft restoration | PASS | Draft saved per conversation and for “new chat”; restored on selection (in-memory for new chat) |
 | F-8.6 | Plus menu & tools | PASS | Registry-driven tool picker, activation chips, tool execution loop, result message, failure chips; e2e tool test |
 | F-8.7 | Chat engine | PASS | Streaming, abort, retry, regenerate, edit/branch, tool calls, context building, errors, persistence; core tests |

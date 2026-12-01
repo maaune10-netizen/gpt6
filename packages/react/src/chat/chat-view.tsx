@@ -16,6 +16,7 @@ import { ChatComposer, type ComposerSubmitPayload } from "../composer/composer";
 import { ChatMessage } from "./message";
 import { WelcomeScreen, type Suggestion } from "./welcome";
 import { ModelSelector } from "./model-selector";
+import { ReasoningSelector } from "./reasoning-selector";
 import { MenuRenderer } from "../menus/menu-renderer";
 import { conversationMenuItems } from "../menus/definitions";
 
@@ -183,8 +184,6 @@ export function ChatView({
               setModelId(next);
               if (conversation) experience.chat.setModel(conversation.id, next);
             }}
-            reasoningLevel={reasoningLevel}
-            onReasoningLevelChange={setReasoningLevel}
             disabled={Boolean(streamingState)}
           />
           {project ? (
@@ -326,6 +325,14 @@ export function ChatView({
             onSubmit={(payload) => void submit(payload)}
             streaming={Boolean(streamingState)}
             onStop={() => experience.chat.stop(chat.activeId ?? undefined)}
+            leading={
+              <ReasoningSelector
+                modelId={modelId ?? conversation?.modelId}
+                value={reasoningLevel}
+                onChange={setReasoningLevel}
+                disabled={Boolean(streamingState)}
+              />
+            }
             selectedToolIds={toolIds}
             onSelectedToolIdsChange={(ids) => setToolIds(ids)}
             apps={connectedApps}

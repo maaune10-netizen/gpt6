@@ -50,6 +50,7 @@ All components are React 19 client components. Import paths use the published su
 | `ChatMessage` | `message` | User/assistant/tool messages, markdown, rich blocks, actions, feedback, branch controls, edit, error retry | rich renderer |
 | `WelcomeScreen` | root barrel | Empty conversation with suggestions | primitives |
 | `ModelSelector` | root barrel | Registry-driven model menu with reasoning submenu | primitives |
+| `ReasoningSelector` | root barrel | Compact composer control for the current model’s reasoning levels | primitives, model registry |
 | `ChatComposer` | `composer` | Textarea, attachments (progress/cancel/retry), drag/drop/paste, tools, connected-app picker, dictation, send/stop, drafts, optional standalone `storage` | primitives, core |
 | `PlusMenu` | root barrel | Registry-driven tool picker + connected-app section | primitives |
 | `RichContent` | `rich-content` | RCP renderer with custom block registry | primitives, core schema |
